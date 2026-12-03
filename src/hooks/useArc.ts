@@ -9,6 +9,7 @@ import {
 } from '@/lib/reminders'
 import { clearArcStorage, readStore, writeStore } from '@/lib/storage'
 import { customHabitId } from '@/lib/habits'
+import { track } from '@/clarity'
 import { useLocalStorage } from './useLocalStorage'
 import type {
   Achievement, ArcMode, ArcRange, BeforeInstallPromptEvent, Entries, Habit, HabitId, ISODate,
@@ -492,7 +493,7 @@ export function useArc() {
     setCustomList(effectiveHabits.filter(h => h.tier === 'custom'))
     setTmpDays(Array.isArray(settings?.activeDays) && settings.activeDays.length ? settings.activeDays : ALL_WEEKDAYS)
     setTmpReminders(settings ? normalizeReminders(settings.reminders) : DEFAULT_REMINDERS)
-    setOnboardStep(1); setShowOnboarding(true)
+    setOnboardStep(1); setShowOnboarding(true); track('setup_opened')
   }
   function completeOnboarding() {
     const chosen = [...PRESETS.filter(p => tmpSelected.has(p.id)), ...customList]
@@ -505,7 +506,7 @@ export function useArc() {
     setSettings({ start: tmpStart, end: tmpEnd, name: tmpName.trim() || null, activeDays: tmpDays.length ? tmpDays : ALL_WEEKDAYS, mode, reminders: normalizeReminders(tmpReminders) })
     if (anyReminderOn(tmpReminders)) void askForReminders()
     setHabitsV2(chosen); setHabits(chosen)
-    setShowOnboarding(false); goTo('tracker'); setSelectedDate(tmpStart)
+    setShowOnboarding(false); goTo('tracker'); setSelectedDate(tmpStart); track('arc_saved')
   }
   function addCustom() {
     const name = customName.trim()

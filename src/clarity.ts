@@ -22,3 +22,7 @@ export function initClarity(): void {
   script.onerror = () => { delete window.clarity }
   document.head.appendChild(script)
 }
+
+export function track(name: string): void {
+  window.clarity?.('event', name)
+}

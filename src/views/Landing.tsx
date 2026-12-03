@@ -52,20 +52,18 @@ export function Landing({ arc }: { arc: Arc }) {
                   )}
                 </motion.div>
 
-                <motion.div variants={fadeUp} className="mt-6 flex justify-center">
-                  <span className="inline-flex items-center rounded-full border border-zinc-800 bg-zinc-900/80 backdrop-blur px-4 py-2 text-[12px] leading-5 text-zinc-400 text-left">
-                    {seasonNote}
-                  </span>
-                </motion.div>
+                <motion.p variants={fadeUp} className="mt-6 max-w-[520px] mx-auto text-[12px] leading-5 text-zinc-500">
+                  {seasonNote}
+                </motion.p>
               </motion.div>
               </div>
             </section>
 
             <section className="max-w-[1040px] mx-auto px-5 sm:px-6 py-12">
-              <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, ease: [0.22,1,0.36,1] }} className="rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden">
+              <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, ease: [0.22,1,0.36,1] }} className="relative rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden">
                 <div className="flex items-center justify-between px-4 py-3 bg-zinc-950">
                   <div className="text-[11px] font-mono tracking-widest text-zinc-500">Preview</div>
-                  <div className="text-[11px] font-mono text-zinc-600">Honest grid</div>
+                  <div className="text-[11px] font-mono text-zinc-600">Sample data · tap to start</div>
                 </div>
                 <div className="px-4 pt-4 grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
@@ -133,7 +131,6 @@ export function Landing({ arc }: { arc: Arc }) {
                     <div className="mt-3 space-y-1.5">
                       {['November', 'December'].map((m, i) => (
                         <div key={m} className="rounded-xl border border-zinc-800 bg-zinc-950 min-h-9 px-3 flex items-center gap-3">
-                          <span className="text-zinc-600 text-[11px]">&#9656;</span>
                           <span className="text-[12px] text-zinc-400">{m}</span>
                           <span className="ml-auto text-[10px] font-mono text-zinc-600 tabular-nums">{i === 0 ? '0/21' : '0/22'}</span>
                         </div>
@@ -147,6 +144,12 @@ export function Landing({ arc }: { arc: Arc }) {
                     </div>
                   </div>
                 </div>
+                <button
+                  type="button"
+                  onClick={hasData ? () => goTo('tracker') : startOnboarding}
+                  aria-label={hasData ? 'Open your tracker' : 'Start your arc'}
+                  className="absolute inset-0 rounded-2xl transition hover:bg-white/[0.02] active:bg-white/[0.04]"
+                />
               </motion.div>
             </section>
 
@@ -195,11 +198,7 @@ export function Landing({ arc }: { arc: Arc }) {
                     <IconChip icon={ExternalLink} />
                     <h3 className="mt-3 text-[15px] font-semibold text-white">Share only if you want</h3>
                     <p className="mt-2 text-[14px] leading-6 text-zinc-400">A PNG for X or WhatsApp. Nothing leaves the device until you tap share.</p>
-                    <div className="mt-4 flex gap-2">
-                      <span className="px-3 py-1.5 rounded-full bg-white border border-white text-zinc-900 text-xs font-semibold">X Post</span>
-                      <span className="px-3 py-1.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs font-semibold">WhatsApp</span>
-                      <span className="px-3 py-1.5 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300 text-xs">PNG</span>
-                    </div>
+                    <div className="mt-4 text-[11px] font-mono text-zinc-500">X · WhatsApp · PNG</div>
                   </div>
                   <div className="bg-zinc-950 p-6 grid place-items-center">
                     <div className="w-full max-w-[320px] rounded-xl border border-zinc-800 bg-zinc-950 p-4">

@@ -8,6 +8,7 @@ import { Ring } from '@/components/app/Ring'
 import { DEFAULT_REMINDERS, REMINDER_SLOTS, SLOT_LABELS, clockLabel } from '@/lib/reminders'
 import { addDays } from '@/lib/date'
 import { fadeUp, stagger } from '@/lib/motion'
+import { openNativePicker } from '@/lib/utils'
 import { Switch } from '@/components/ui/switch'
 
 export function Tracker({ arc }: { arc: Arc }) {
@@ -128,7 +129,7 @@ export function Tracker({ arc }: { arc: Arc }) {
                     className={buttonClass('ghost', 'icon')}
                   ><ChevronRight size={16} /></button>
                 </div>
-                <input type="date" aria-label="Day to check in" value={selectedDate} min={start} max={today < end ? today : end} disabled={!arcStarted} onChange={e => { const v = e.target.value; if (!v) return; const cap = today < end ? today : end; setSelectedDate(v < start ? start : v > cap ? cap : v) }} className="mt-2 w-full appearance-none rounded-xl border border-zinc-800 bg-zinc-950 px-3 min-h-11 text-base sm:text-sm text-zinc-400 disabled:opacity-40 disabled:cursor-not-allowed" />
+                <input type="date" aria-label="Day to check in" value={selectedDate} min={start} max={today < end ? today : end} disabled={!arcStarted} onClick={openNativePicker} onChange={e => { const v = e.target.value; if (!v) return; const cap = today < end ? today : end; setSelectedDate(v < start ? start : v > cap ? cap : v) }} className="mt-2 w-full appearance-none rounded-xl border border-zinc-800 bg-zinc-950 px-3 min-h-11 text-base sm:text-sm text-zinc-400 disabled:opacity-40 disabled:cursor-not-allowed" />
                 {arcStarted && selectedDate === today && missedReminders.length > 0 && (
                   <div role="status" className="mt-3 rounded-xl border border-zinc-800 bg-zinc-950 p-3 flex items-start gap-2.5">
                     <span className="mt-px shrink-0 text-zinc-400"><BellOff size={14} /></span>
@@ -378,14 +379,16 @@ export function Tracker({ arc }: { arc: Arc }) {
                               size="sm"
                             />
                           </div>
-                          <input
-                            type="time"
-                            aria-label={`${SLOT_LABELS[slot]} reminder time`}
-                            value={reminders[slot] ?? DEFAULT_REMINDERS[slot] ?? ''}
-                            disabled={!on}
-                            onChange={e => setReminderTime(slot, e.target.value || null)}
-                            className="mt-2 w-full appearance-none rounded-xl border border-zinc-800 bg-zinc-900 px-3 min-h-11 text-base sm:text-sm text-zinc-200 disabled:opacity-40 disabled:cursor-not-allowed"
-                          />
+                          {on && (
+                            <input
+                              type="time"
+                              aria-label={`${SLOT_LABELS[slot]} reminder time`}
+                              value={reminders[slot] ?? DEFAULT_REMINDERS[slot] ?? ''}
+                              onClick={openNativePicker}
+                              onChange={e => setReminderTime(slot, e.target.value || null)}
+                              className="mt-2 w-full appearance-none rounded-xl border border-zinc-800 bg-zinc-900 px-3 min-h-11 text-base sm:text-sm text-zinc-200"
+                            />
+                          )}
                         </div>
                       )
                     })}
