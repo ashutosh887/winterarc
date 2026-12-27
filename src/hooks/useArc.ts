@@ -747,11 +747,11 @@ export function useArc() {
   const navLinks = useMemo(() => {
     const link = (label: string, to: View, group: 'app' | 'learn') => ({ label, view: to, group, onClick: () => goTo(to), active: view === to })
     return [
-      link('Winter arc', 'about', 'learn'),
-      link('Templates', 'templates', 'learn'),
-      link('Resources', 'resources', 'learn'),
       ...(hasData ? [link('Tracker', 'tracker', 'app'), link('Dashboard', 'dashboard', 'app')] : []),
       link('Workout', 'workout', 'app'),
+      link('Templates', 'templates', 'learn'),
+      link('Winter arc', 'about', 'learn'),
+      link('Resources', 'resources', 'learn'),
     ]
   }, [view, hasData])
 

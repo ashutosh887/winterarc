@@ -1,6 +1,6 @@
 import type { ComponentType } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { BookOpen, Compass, Dumbbell, LayoutGrid, ListChecks, Snowflake, Star } from 'lucide-react'
+import { ArrowRight, BookOpen, Compass, Dumbbell, LayoutGrid, ListChecks, Pencil, Snowflake, Star } from 'lucide-react'
 import type { Arc } from '@/hooks/useArc'
 import type { View } from '@/lib/types'
 import { cn } from '@/lib/utils'
@@ -12,7 +12,7 @@ const GROUPS = [{ id: 'app', title: 'Track' }, { id: 'learn', title: 'Learn' }] 
 const ROW = 'w-full h-12 px-3 rounded-xl flex items-center gap-3 text-[15px] text-left transition'
 
 export function MobileNav({ arc }: { arc: Arc }) {
-  const { mobileMenuOpen, navLinks, setMobileMenuOpen, stars } = arc
+  const { hasData, mobileMenuOpen, navLinks, setMobileMenuOpen, stars, startOnboarding } = arc
   return (
     <AnimatePresence>
       {mobileMenuOpen && (
@@ -57,6 +57,10 @@ export function MobileNav({ arc }: { arc: Arc }) {
               )
             })}
             <div className="mt-1 pt-2 border-t border-zinc-800">
+              <button onClick={() => { setMobileMenuOpen(false); startOnboarding() }} className={cn(ROW, 'text-zinc-300 hover:bg-zinc-900 hover:text-white')}>
+                {hasData ? <Pencil size={16} className="text-zinc-500" /> : <ArrowRight size={16} className="text-zinc-500" />}
+                {hasData ? 'Edit arc' : 'Set up your arc'}
+              </button>
               <a href="https://github.com/ashutosh887/winterarc" target="_blank" rel="noreferrer" className={cn(ROW, 'text-zinc-400 hover:bg-zinc-900 hover:text-white')}>
                 <Star size={16} className="text-zinc-500" /> Star on GitHub
                 <span className="ml-auto text-[11px] font-mono text-zinc-600 tabular-nums">{stars !== null ? stars.toLocaleString() : `v${import.meta.env.VITE_APP_VERSION}`}</span>
