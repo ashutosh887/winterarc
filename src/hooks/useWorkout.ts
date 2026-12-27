@@ -18,7 +18,7 @@ type Notice = { dayId: string; habit: string | null }
 export function useWorkout(arc: Arc) {
   const { effectiveHabits, end, hasData, setEntries, start, today } = arc
   const [custom, setCustom] = useLocalStorage<WorkoutPlan | null>('wa_workout_plan', null, isPlanOrNull)
-  const [planId, setPlanId] = useLocalStorage<string>('wa_workout_plan_id', DEFAULT_PLAN_ID, v => typeof v === 'string')
+  const [planId, setPlanId] = useLocalStorage<string | null>('wa_workout_plan_id', null, v => v === null || typeof v === 'string')
   const [stored, setStored] = useLocalStorage<WorkoutProgress>('wa_workout', EMPTY_PROGRESS, isProgress)
   const progress = useMemo(() => normalizeProgress(stored), [stored])
   const [storedBody, setStoredBody] = useLocalStorage<BodyweightLog>('wa_bodyweight', {}, isProgress)
@@ -32,7 +32,7 @@ export function useWorkout(arc: Arc) {
   const [notice, setNotice] = useState<Notice | null>(null)
   const [editing, setEditing] = useState(false)
 
-  const base = builtInPlan(planId)
+  const base = builtInPlan(planId ?? DEFAULT_PLAN_ID)
   const plan = custom ?? base.plan
   const isCustom = custom !== null
   const days = plan.days
@@ -40,6 +40,19 @@ export function useWorkout(arc: Arc) {
   const rotationDone = days.length > 0 && doneCount === days.length
   const nextDay = days.find(d => !progress.done[d.id]) ?? null
   const selectedDay = days.find(d => d.id === pickedId) ?? nextDay ?? days[days.length - 1] ?? null
+
+  /**
+   * Nobody is put on a plan they did not choose. Until one is picked the page shows the
+   * chooser, unless there is already progress or a custom plan from before the chooser existed.
+   */
+  const started = planId !== null || custom !== null || progress.log.length > 0 || Object.keys(progress.done).length > 0
+
+  function startPlan(id: string) {
+    setPlanId(builtInPlan(id).id)
+    setPickedId(null)
+    setNotice(null)
+    track('workout_plan_started')
+  }
 
   /** Set only while today sits inside an arc that tracks training. */
   const linkedHabit = useMemo(() => {
@@ -140,7 +153,7 @@ export function useWorkout(arc: Arc) {
 
   /** Moves to another built-in plan. The cycle starts over, the log of past sessions stays. */
   function selectPlan(id: string) {
-    if (id === base.id) return
+    if (planId !== null && id === base.id) return
     setPlanId(id)
     setProgress(p => ({ ...p, cycle: 1, done: {}, checks: {} }))
     setPickedId(null)
@@ -181,7 +194,7 @@ export function useWorkout(arc: Arc) {
     editDay(dayId, d => ({ ...d, exercises: [...d.exercises, { id: workoutId('ex'), name: '', dose: '' }] }))
 
   return {
-    plan, base, isCustom, days, progress, doneCount, rotationDone, nextDay, selectedDay, linkedHabit, notice, editing,
+    plan, base, started, startPlan, isCustom, days, progress, doneCount, rotationDone, nextDay, selectedDay, linkedHabit, notice, editing,
     today, weekDates, hasBodyweight: Object.values(bodyweight).some(d => d.length > 0), bodyweightDays, toggleBodyweight,
     checkedCount, toggleExercise, finishSession, reopenSession, startNextRotation, pickDay,
     customize, resetPlan, selectPlan, resetProgress, setEditing, renamePlan, updateDay, moveDay, removeDay, addDay,

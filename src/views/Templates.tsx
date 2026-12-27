@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen } from 'lucide-react'
+import { ArrowRight, BookOpen, Dumbbell } from 'lucide-react'
 import { motion } from 'framer-motion'
 import type { Arc } from '@/hooks/useArc'
 import { HabitIcon } from '@/components/app/HabitIcon'
@@ -8,7 +8,7 @@ import { fadeUp, stagger } from '@/lib/motion'
 import { templates } from '@/config'
 
 export function Templates({ arc }: { arc: Arc }) {
-  const { applyTemplate } = arc
+  const { applyTemplate, goTo } = arc
   return (
     <Page>
       <PageHeading icon={BookOpen} eyebrow="Templates" title="Start from a template" subtitle="Pick one, then edit it in setup." />
@@ -39,6 +39,16 @@ export function Templates({ arc }: { arc: Arc }) {
             </motion.div>
           ))}
         </motion.div>
+      </Section>
+      <Section>
+        <button onClick={() => goTo('workout')} className={`${CARD} w-full p-5 sm:p-6 flex flex-wrap items-center gap-x-4 gap-y-3 text-left hover:border-zinc-700 transition`}>
+          <IconChip icon={Dumbbell} active />
+          <span className="min-w-0 flex-1 basis-[240px]">
+            <span className="block text-[15px] font-semibold text-white">Training too? Pick a workout plan</span>
+            <span className="mt-1 block text-[14px] leading-6 text-zinc-400">An upper and lower split, push pull legs, or a 7-day rotation. Each session is a checklist, and finishing one ticks Gym / Train in your arc.</span>
+          </span>
+          <span className={buttonClass('secondary', 'sm')}>See the plans <ArrowRight size={14} /></span>
+        </button>
       </Section>
     </Page>
   )

@@ -30,6 +30,7 @@ function perWeek(t: BodyweightTarget) { return t.min === t.max ? `${t.min} days 
 export function Workout({ arc }: { arc: Arc }) {
   const w = useWorkout(arc)
   const [tab, setTab] = useState<Tab>('session')
+  if (!w.started) return <StartStep w={w} />
   return (
     <Page app>
       <PageHeading
@@ -55,6 +56,69 @@ export function Workout({ arc }: { arc: Arc }) {
       {tab === 'session' && <SessionTab arc={arc} w={w} openPlan={() => setTab('plan')} />}
       {tab === 'bodyweight' && <BodyweightTab arc={arc} w={w} />}
       {tab === 'plan' && <PlanTab w={w} />}
+    </Page>
+  )
+}
+
+function dayMix(days: WorkoutDay[]) {
+  const count = (k: WorkoutKind) => days.filter(d => d.kind === k).length
+  const cardio = count('run') + count('cardio')
+  return [
+    `${count('strength')} strength`,
+    cardio ? `${cardio} cardio` : null,
+    `${count('recovery')} recovery`,
+  ].filter(Boolean).join(' · ')
+}
+
+function StartStep({ w }: { w: WorkoutState }) {
+  const [choice, setChoice] = useState(BUILT_IN_PLANS[0].id)
+  const chosen = BUILT_IN_PLANS.find(b => b.id === choice) ?? BUILT_IN_PLANS[0]
+  return (
+    <Page app>
+      <PageHeading
+        icon={Dumbbell}
+        eyebrow="Workout"
+        title="Pick a plan to start"
+        subtitle="Sessions are numbered, not tied to weekdays. Miss a day and you pick up at the next number. You can switch plans or edit one later."
+      />
+      <div role="radiogroup" aria-label="Workout plan" className="mt-6 grid lg:grid-cols-3 gap-3 sm:gap-4">
+        {BUILT_IN_PLANS.map((b, bi) => {
+          const on = b.id === choice
+          return (
+            <button
+              key={b.id}
+              role="radio"
+              aria-checked={on}
+              onClick={() => setChoice(b.id)}
+              className={cn(CARD, 'p-4 sm:p-5 text-left transition', on ? 'border-white ring-1 ring-white' : 'hover:border-zinc-700')}
+            >
+              <span className="flex items-start justify-between gap-3">
+                <span className="min-w-0">
+                  <span className="block text-[11px] font-mono tracking-widest text-zinc-500">{bi === 0 ? 'Recommended' : `${b.plan.days.length} days`}</span>
+                  <span className="mt-1 block text-[17px] font-bold tracking-tight text-white">{b.plan.name}</span>
+                </span>
+                <span className={cn('mt-0.5 w-6 h-6 shrink-0 rounded-full grid place-items-center border', on ? 'bg-white border-white text-zinc-900' : 'border-zinc-700 text-transparent')}><Check size={14} /></span>
+              </span>
+              <span className="mt-2 block text-[13px] leading-5 text-zinc-400">{b.summary}</span>
+              <span className="mt-3 block text-[11px] font-mono text-zinc-500">{dayMix(b.plan.days)}</span>
+              <span className="mt-3 block border-t border-zinc-800 pt-3 space-y-1.5">
+                {b.plan.days.map((d, i) => (
+                  <span key={d.id} className="flex items-baseline gap-2.5 text-[13px] leading-5">
+                    <span className="w-4 shrink-0 font-mono text-[11px] text-zinc-600 tabular-nums">{i + 1}</span>
+                    <span className="min-w-0 text-zinc-300">{dayTitle(d)}</span>
+                  </span>
+                ))}
+              </span>
+            </button>
+          )
+        })}
+      </div>
+      <div className="sticky bottom-0 z-10 -mx-5 sm:mx-0 mt-4 px-5 sm:px-0 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-zinc-950/95 backdrop-blur border-t border-zinc-800 sm:border-0 sm:bg-transparent sm:backdrop-blur-none flex flex-col sm:flex-row sm:items-center gap-x-4 gap-y-2">
+        <button onClick={() => w.startPlan(chosen.id)} className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}>
+          Start {chosen.plan.name} <ArrowRight size={15} />
+        </button>
+        <span className="hidden sm:block text-[12px] leading-5 text-zinc-500">Day 1 opens next. Nothing is logged until you finish a session.</span>
+      </div>
     </Page>
   )
 }

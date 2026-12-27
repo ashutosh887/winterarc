@@ -2,6 +2,7 @@ import { Bell, BellOff, Check, ChevronDown, ChevronLeft, ChevronRight, Info, Sha
 import { motion } from 'framer-motion'
 import type { Arc } from '@/hooks/useArc'
 import { Disclosure } from '@/components/app/Disclosure'
+import { WorkoutNext } from '@/components/app/WorkoutNext'
 import { HabitIcon } from '@/components/app/HabitIcon'
 import { IconChip, buttonClass } from '@/components/app/Surface'
 import { Ring } from '@/components/app/Ring'
@@ -200,6 +201,7 @@ export function Tracker({ arc }: { arc: Arc }) {
                   <button disabled={selectedDate === (today < end ? today : end)} onClick={() => setSelectedDate(today < end ? today : end)} className={buttonClass('ghost', 'md')}>Go to today</button>
                 </div>
               </div>
+                <WorkoutNext arc={arc} />
                 <div className="mt-4 rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
                 <div className="flex items-center gap-2">
                   <span className="text-[11px] font-mono tracking-widest text-zinc-500">Current streak</span>

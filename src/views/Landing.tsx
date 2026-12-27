@@ -302,6 +302,21 @@ export function Landing({ arc }: { arc: Arc }) {
               </motion.div>
             </section>
 
+            <section className="max-w-[1040px] mx-auto px-5 sm:px-6 pt-4 pb-4">
+              <div className="rounded-2xl border border-zinc-800 bg-zinc-900 px-5 py-10 sm:py-14 text-center">
+                <h2 className="text-[26px] sm:text-[36px] font-[800] tracking-[-0.03em] leading-[1.05] text-white text-balance">Day one is whenever you open it.</h2>
+                <p className="mt-3 max-w-[460px] mx-auto text-[15px] leading-6 text-zinc-400">No account to make and nothing to install. Set up takes about thirty seconds, and everything stays in this browser.</p>
+                <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  {hasData ? (
+                    <button onClick={() => goTo('tracker')} className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}>Open tracker <ArrowRight size={16} /></button>
+                  ) : (
+                    <button onClick={startOnboarding} className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}>Start your arc <ArrowRight size={16} /></button>
+                  )}
+                  <button onClick={() => goTo('workout')} className={buttonClass('ghost', 'lg', 'w-full sm:w-auto')}><Dumbbell size={15} /> {hasData ? 'Open workout' : 'Track workouts only'}</button>
+                </div>
+              </div>
+            </section>
+
           </main>
   )
 }
