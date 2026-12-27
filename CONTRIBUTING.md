@@ -13,7 +13,9 @@ npm run dev
 
 `src/lib/types.ts` holds the domain types. `src/hooks/useArc.ts` holds all arc
 state, the derived stats and the actions, and every view reads that one `arc`
-object. `src/views/` has one component per route and `src/App.tsx` is the shell.
+object. `src/hooks/useWorkout.ts` does the same for the workout page, which only
+reaches into the arc to tick the training habit. `src/views/` has one component
+per route and `src/App.tsx` is the shell.
 Put logic in the hook, not in a view.
 
 ## Before you push
@@ -49,6 +51,13 @@ Types: `feat`, `fix`, `docs`, `refactor`, `chore`, `perf`, `test`, `build`, `ci`
 Templates, resources, quotes and challenges all live in `src/config.ts`.
 Add an entry there instead of editing components. Resource links must be real and reachable.
 Use `lucide-react` icon names, no emoji.
+
+### Workout plans
+
+The built-in plans, the session rules and the bodyweight targets live in `src/lib/workout.ts`.
+Add a plan to `BUILT_IN_PLANS` and it shows up in the chooser. Day ids must be unique across all
+plans and must not change once shipped, because saved progress is keyed by them. Write sets and
+reps as plain text in `dose`, exactly as they should read.
 
 ### Quotes have to be real
 
