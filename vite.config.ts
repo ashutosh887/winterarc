@@ -30,7 +30,7 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'og-image.png', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
+      includeAssets: ['favicon.svg', 'apple-touch-icon.png', 'pwa-192x192.png', 'pwa-512x512.png'],
       manifest: {
         id: '/',
         name: 'WinterArc habit tracker',
@@ -53,7 +53,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        globIgnores: ['**/ThreeHero-*.js', '**/three-*.js', '**/sw-notify.js'],
+        // The 3D hero, the share image and the font subsets no page here needs are fetched on demand, not on install.
+        globIgnores: ['**/ThreeHero-*.js', '**/three-*.js', '**/sw-notify.js', '**/og-image.png', '**/geist-cyrillic*', '**/geist-vietnamese*'],
         importScripts: ['/sw-notify.js'],
         navigateFallbackDenylist: [/^\/(robots\.txt|sitemap\.xml|manifest\.webmanifest)$/],
         cleanupOutdatedCaches: true,

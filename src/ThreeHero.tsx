@@ -1,17 +1,29 @@
 import { Canvas } from '@react-three/fiber'
 import { Float, Icosahedron, Line } from '@react-three/drei'
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 
 const RINGS = [2.6, 3.2, 3.9]
 
 export default function ThreeHero() {
+  const wrap = useRef<HTMLDivElement>(null)
+  const [onScreen, setOnScreen] = useState(true)
+
+  // The scene only draws while the hero is in view, so scrolling the rest of the page costs no GPU time.
+  useEffect(() => {
+    const el = wrap.current
+    if (!el || typeof IntersectionObserver === 'undefined') return
+    const io = new IntersectionObserver(([entry]) => setOnScreen(entry.isIntersecting))
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
   if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     return <div className="absolute inset-0 -z-10 opacity-[0.18] pointer-events-none aurora" aria-hidden />
   }
 
   return (
-    <div className="absolute inset-0 -z-10 opacity-[0.22] pointer-events-none">
-      <Canvas camera={{ position: [0, 0, 7], fov: 45 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true }}>
+    <div ref={wrap} className="absolute inset-0 -z-10 opacity-[0.22] pointer-events-none">
+      <Canvas frameloop={onScreen ? 'always' : 'never'} camera={{ position: [0, 0, 7], fov: 45 }} dpr={[1, 1.5]} gl={{ antialias: true, alpha: true, powerPreference: 'low-power' }}>
         <ambientLight intensity={0.9} />
         <directionalLight position={[4, 4, 4]} intensity={1.1} />
         <Float speed={0.7} rotationIntensity={0.35} floatIntensity={0.7}>

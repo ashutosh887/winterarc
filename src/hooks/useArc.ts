@@ -146,6 +146,9 @@ export function useArc() {
     const conn = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection
     if (conn?.saveData) return
     if (conn?.effectiveType && ['slow-2g', '2g', '3g'].includes(conn.effectiveType as string)) return
+    // The hero is a 900 KB WebGL scene. A phone with few cores or little memory gets the flat background.
+    const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+    if ((typeof memory === 'number' && memory < 4) || (navigator.hardwareConcurrency || 8) < 4) return
     const idle = (window as Window & { requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback
       || ((cb: () => void) => window.setTimeout(cb, 2000) as unknown as number)
     const cancelIdle = (window as Window & { cancelIdleCallback?: (id: number) => void }).cancelIdleCallback || clearTimeout
