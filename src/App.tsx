@@ -16,6 +16,7 @@ const Install = lazy(() => import('@/views/Install').then(m => ({ default: m.Ins
 const Landing = lazy(() => import('@/views/Landing').then(m => ({ default: m.Landing })))
 const Resources = lazy(() => import('@/views/Resources').then(m => ({ default: m.Resources })))
 const Templates = lazy(() => import('@/views/Templates').then(m => ({ default: m.Templates })))
+const Changelog = lazy(() => import('@/views/Changelog').then(m => ({ default: m.Changelog })))
 const Workout = lazy(() => import('@/views/Workout').then(m => ({ default: m.Workout })))
 const Tracker = lazy(() => import('@/views/Tracker').then(m => ({ default: m.Tracker })))
 
@@ -40,7 +41,7 @@ export default function App() {
         {justUpdated && (
           <div role="status" aria-live="polite" className="bg-zinc-900 border-b border-zinc-800 px-5 py-2 flex items-center justify-center gap-3 text-[13px] text-zinc-300">
             <span>Updated to v{import.meta.env.VITE_APP_VERSION}. Your arc is untouched.</span>
-            {view !== 'workout' && <button onClick={() => { setJustUpdated(false); goTo('workout') }} className="underline decoration-zinc-600 hover:text-white transition">New: workout plans</button>}
+            {view !== 'changelog' && <button onClick={() => { setJustUpdated(false); goTo('changelog') }} className="underline decoration-zinc-600 hover:text-white transition">See what changed</button>}
             <button onClick={() => setJustUpdated(false)} aria-label="Dismiss" className="w-8 h-8 grid place-items-center rounded-full text-zinc-500 hover:text-white hover:bg-zinc-800 transition"><X size={14} /></button>
           </div>
         )}
@@ -86,6 +87,7 @@ export default function App() {
           {view === 'install' && <Install arc={arc} />}
           {view === 'feedback' && <Feedback />}
           {view === 'workout' && <Workout arc={arc} />}
+          {view === 'changelog' && <Changelog arc={arc} />}
           {(view === 'tracker' || view === 'dashboard') && !hasData && (
             <main id="main" className="max-w-[1040px] mx-auto px-5 sm:px-6 py-12">
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-center">

@@ -58,7 +58,7 @@ export interface Reminders {
 
 export type View =
   | 'landing' | 'about' | 'templates' | 'resources'
-  | 'install' | 'feedback' | 'tracker' | 'dashboard' | 'workout'
+  | 'install' | 'feedback' | 'tracker' | 'dashboard' | 'workout' | 'changelog'
 
 export type WorkoutKind = 'strength' | 'run' | 'cardio' | 'recovery'
 
@@ -176,6 +176,14 @@ export interface Template {
   icon: string
   habitIds: HabitId[]
   desc: string
+}
+
+export interface Release {
+  version: string
+  date: ISODate
+  title: string
+  summary: string
+  sections: { title: string; items: string[] }[]
 }
 
 export interface Resource {

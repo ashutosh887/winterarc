@@ -1,4 +1,4 @@
-import type { Challenge, Quote, ResourceGroup, Template } from './lib/types'
+import type { Challenge, Quote, Release, ResourceGroup, Template } from './lib/types'
 
 export const site = {
   name: 'WinterArc',
@@ -8,6 +8,89 @@ export const site = {
   author: { name: 'Ashutosh Jha', url: 'https://ashutosh887.in', github: 'https://github.com/ashutosh887/winterarc', handle: 'ashutosh887_' },
   support: { github: 'https://github.com/ashutosh887/winterarc' },
 }
+
+/** Newest first. The first entry must match `version` in package.json. */
+export const releases: Release[] = [
+  {
+    version: '1.1.1',
+    date: '2026-12-27',
+    title: 'Pick your plan',
+    summary: 'The workout page now waits for you to choose, and the app does less work on your phone.',
+    sections: [
+      { title: 'New', items: [
+        'Workout opens on a chooser. You see all three plans side by side and nothing starts until you pick one.',
+        'This changelog, linked from the footer and from the update banner.',
+        'The footer shows where today sits in your arc, one square a day.',
+        'The tracker shows your next workout session, and marks it once today\u2019s is done.',
+        'Templates link to the workout plans, and the landing page ends with a way to start.',
+      ] },
+      { title: 'Faster', items: [
+        'The 3D scene on the landing page stops drawing once you scroll past it, and is skipped on phones with little memory.',
+        'Installing for offline use downloads about 60 KB less. The share image and unused font subsets are fetched only when needed.',
+        'The page no longer opens a connection to GitHub before you ask for the star count.',
+      ] },
+    ],
+  },
+  {
+    version: '1.1.0',
+    date: '2026-12-27',
+    title: 'Workout plans',
+    summary: 'A second tracker beside the habit grid. It works with an arc or on its own.',
+    sections: [
+      { title: 'New', items: [
+        'A Workout page with three plans: an upper and lower split, push pull legs done twice, and a 7-day rotation.',
+        'A checklist for every session with sets, reps, target muscles, and warm-up and cardio rows.',
+        'Sessions are numbered, not dated. A missed day never restarts anything.',
+        'Finishing a session ticks the Gym / Train habit in your arc for that day.',
+        'Customize copies a plan so you can rename days and change, add, remove and reorder exercises.',
+        'A Bodyweight tab with ten weekly targets and a daily mobility block.',
+        'Reset workout progress clears the cycle and the logs without touching your arc.',
+      ] },
+      { title: 'Changed', items: [
+        'You can use WinterArc for workouts alone. The landing page and the empty tracker both offer it.',
+        'The phone menu is a grouped list in place of a grid of large buttons.',
+        'Workout data is part of the JSON export and is cleared by Reset everything.',
+      ] },
+    ],
+  },
+  {
+    version: '1.0.1',
+    date: '2026-09-02',
+    title: 'Cleanup',
+    summary: 'No new features. Smaller files, a steadier menu and four fixes.',
+    sections: [
+      { title: 'Changed', items: [
+        'The phone menu became a fixed overlay, so the page no longer shifts when it opens.',
+        'Each page loads only its own code.',
+        'The landing scene renders again, with a flat fallback when you ask for reduced motion.',
+      ] },
+      { title: 'Fixed', items: [
+        'The reminder switch thumb sat outside its track.',
+        'Outline and danger buttons had lost their border.',
+        'Reminders could fire while you were looking at the app.',
+        'The 3D scene had slipped back into the offline download.',
+      ] },
+    ],
+  },
+  {
+    version: '1.0.0',
+    date: '2026-09-01',
+    title: 'First release',
+    summary: 'A habit tracker for a fixed run of days. Your data never leaves your browser.',
+    sections: [
+      { title: 'Shipped', items: [
+        'Set your dates and habits, then mark each day on a grid. Backfill a day you forgot. Future days stay locked.',
+        'A warm-up from today when the arc is still weeks away, rolling into the arc with the same habits.',
+        'Rest days that never count as a miss and never break a streak.',
+        'No streak repair. A missed day stays red.',
+        'Morning and evening reminders from your browser, with no push server.',
+        'Rings for each habit, streaks, perfect days and achievements.',
+        'A share card rendered to PNG, and export to JSON or CSV.',
+        'Installs as an offline app and updates itself without clearing your data.',
+      ] },
+    ],
+  },
+]
 
 export const resources: Record<string, ResourceGroup> = {
   workout: {
