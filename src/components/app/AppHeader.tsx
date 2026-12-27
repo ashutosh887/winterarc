@@ -24,7 +24,7 @@ export function AppHeader({ arc }: { arc: Arc }) {
           <a href={site.support.github} target="_blank" rel="noopener noreferrer" onPointerEnter={loadStars} onFocus={loadStars} aria-label="Star WinterArc on GitHub" className={buttonClass('ghost', 'sm', 'hidden sm:inline-flex')}>
             <Star size={13} /> {stars === null ? 'Star' : stars.toLocaleString()}
           </a>
-          <button onClick={startOnboarding} className={buttonClass('primary', 'sm')}>
+          <button onClick={startOnboarding} className={buttonClass(hasData ? 'ghost' : 'primary', 'sm', 'max-sm:h-10 max-sm:px-3.5')}>
             <span className="sm:hidden">{hasData ? 'Edit' : 'Set up'}</span>
             <span className="hidden sm:inline">{hasData ? 'Edit arc' : 'Set up your arc'}</span>
             {hasData ? <Pencil size={14} /> : <ArrowRight size={14} />}

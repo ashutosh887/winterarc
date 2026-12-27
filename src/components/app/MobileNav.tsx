@@ -1,7 +1,15 @@
+import type { ComponentType } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Star } from 'lucide-react'
-import { buttonClass } from '@/components/app/Surface'
+import { BookOpen, Compass, Dumbbell, LayoutGrid, ListChecks, Snowflake, Star } from 'lucide-react'
 import type { Arc } from '@/hooks/useArc'
+import type { View } from '@/lib/types'
+import { cn } from '@/lib/utils'
+
+const ICONS: Partial<Record<View, ComponentType<{ size?: number; className?: string }>>> = {
+  tracker: ListChecks, dashboard: LayoutGrid, workout: Dumbbell, about: Snowflake, templates: BookOpen, resources: Compass,
+}
+const GROUPS = [{ id: 'app', title: 'Track' }, { id: 'learn', title: 'Learn' }] as const
+const ROW = 'w-full h-12 px-3 rounded-xl flex items-center gap-3 text-[15px] text-left transition'
 
 export function MobileNav({ arc }: { arc: Arc }) {
   const { mobileMenuOpen, navLinks, setMobileMenuOpen, stars } = arc
@@ -17,27 +25,44 @@ export function MobileNav({ arc }: { arc: Arc }) {
             style={{ top: 'calc(3.5rem + env(safe-area-inset-top))' }}
             aria-hidden="true"
           />
-          <motion.div
+          <motion.nav
+            aria-label="Menu"
             initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
-            className="lg:hidden fixed z-30 bg-zinc-950 border-b border-zinc-800 shadow-2xl left-0 right-0"
+            className="lg:hidden fixed z-30 left-0 right-0 sm:left-auto sm:right-6 sm:w-[300px] sm:mt-2 bg-zinc-950 border-b sm:border sm:rounded-2xl border-zinc-800 shadow-2xl px-3 pt-2 pb-3"
             style={{ top: 'calc(3.5rem + env(safe-area-inset-top))' }}
           >
-            <div className="max-w-[1040px] mx-auto px-5 sm:px-6 py-3 grid grid-cols-2 gap-2">
-              {navLinks.map(l => (
-                <button
-                  key={l.label}
-                  onClick={l.onClick}
-                  className={`h-11 px-4 rounded-full text-sm font-medium border transition ${l.active ? 'bg-white text-zinc-900 border-white' : 'bg-zinc-900 text-zinc-200 border-zinc-800'}`}
-                >
-                  {l.label}
-                </button>
-              ))}
-              <a href="https://github.com/ashutosh887/winterarc" target="_blank" rel="noreferrer" className={buttonClass('ghost', 'md', 'col-span-2')}>
-                <Star size={14} /> Star on GitHub {stars !== null && `(${stars})`}
+            {GROUPS.map(g => {
+              const links = navLinks.filter(l => l.group === g.id)
+              if (!links.length) return null
+              return (
+                <div key={g.id} className="py-1">
+                  <div className="px-3 pt-2 pb-1 text-[11px] font-mono tracking-widest text-zinc-500">{g.title}</div>
+                  {links.map(l => {
+                    const Icon = ICONS[l.view]
+                    return (
+                      <button
+                        key={l.label}
+                        onClick={l.onClick}
+                        aria-current={l.active ? 'page' : undefined}
+                        className={cn(ROW, l.active ? 'bg-zinc-900 text-white font-medium' : 'text-zinc-300 hover:bg-zinc-900 hover:text-white')}
+                      >
+                        {Icon ? <Icon size={16} className={l.active ? 'text-white' : 'text-zinc-500'} /> : null}
+                        {l.label}
+                        {l.active ? <span className="ml-auto w-1.5 h-1.5 rounded-full bg-white" /> : null}
+                      </button>
+                    )
+                  })}
+                </div>
+              )
+            })}
+            <div className="mt-1 pt-2 border-t border-zinc-800">
+              <a href="https://github.com/ashutosh887/winterarc" target="_blank" rel="noreferrer" className={cn(ROW, 'text-zinc-400 hover:bg-zinc-900 hover:text-white')}>
+                <Star size={16} className="text-zinc-500" /> Star on GitHub
+                <span className="ml-auto text-[11px] font-mono text-zinc-600 tabular-nums">{stars !== null ? stars.toLocaleString() : `v${import.meta.env.VITE_APP_VERSION}`}</span>
               </a>
             </div>
-          </motion.div>
+          </motion.nav>
         </>
       )}
     </AnimatePresence>

@@ -294,9 +294,19 @@ export function useArc() {
     if (routedOnce.current) return
     routedOnce.current = true
     if (viewForPath(window.location.pathname) === null) window.history.replaceState({}, '', '/')
-    if (hasData && (viewForPath(window.location.pathname) ?? 'landing') === 'landing') {
+    const here = viewForPath(window.location.pathname) ?? 'landing'
+    if (hasData && here === 'landing') {
       setView('tracker')
       window.history.replaceState({}, '', PATHS.tracker)
+    }
+    // Somebody who only tracks workouts has no arc, so the app opens on the workout page for them.
+    if (!hasData && (here === 'landing' || here === 'tracker')) {
+      const logged = readStore<{ log?: unknown[] } | null>('wa_workout', null)?.log?.length ?? 0
+      const bodyweight = Object.values(readStore<Record<string, unknown[]> | null>('wa_bodyweight', null) ?? {}).some(d => Array.isArray(d) && d.length > 0)
+      if (logged > 0 || bodyweight) {
+        setView('workout')
+        window.history.replaceState({}, '', PATHS.workout)
+      }
     }
   }, [hasData])
 
@@ -525,7 +535,10 @@ export function useArc() {
     setOnboardStep(2); setShowOnboarding(true)
   }
   function exportJSON() {
-    const data = { settings: { ...settings, start, end, name: settings?.name ?? null, activeDays }, habits: effectiveHabits, entries, exportedAt: new Date().toISOString() }
+    const workoutProgress = readStore<unknown>('wa_workout', null)
+    const bodyweight = readStore<unknown>('wa_bodyweight', null)
+    const workout = workoutProgress || bodyweight ? { planId: readStore<unknown>('wa_workout_plan_id', null), plan: readStore<unknown>('wa_workout_plan', null), progress: workoutProgress, bodyweight } : undefined
+    const data = { settings: { ...settings, start, end, name: settings?.name ?? null, activeDays }, habits: effectiveHabits, entries, workout, exportedAt: new Date().toISOString() }
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = `winter-arc-${start}_${end}.json`; a.click(); URL.revokeObjectURL(url)
   }
@@ -728,15 +741,16 @@ export function useArc() {
     } catch {}
     try { await navigator.share(payload) } catch {}
   }
-  const navLinks = useMemo(() => [
-    { label: 'Winter arc', onClick: () => goTo('about'), active: view === 'about' },
-    { label: 'Templates', onClick: () => goTo('templates'), active: view === 'templates' },
-    { label: 'Resources', onClick: () => goTo('resources'), active: view === 'resources' },
-    ...(hasData ? [
-      { label: 'Tracker', onClick: () => goTo('tracker'), active: view === 'tracker' },
-      { label: 'Dashboard', onClick: () => goTo('dashboard'), active: view === 'dashboard' },
-    ] as const : []),
-  ], [view, hasData])
+  const navLinks = useMemo(() => {
+    const link = (label: string, to: View, group: 'app' | 'learn') => ({ label, view: to, group, onClick: () => goTo(to), active: view === to })
+    return [
+      link('Winter arc', 'about', 'learn'),
+      link('Templates', 'templates', 'learn'),
+      link('Resources', 'resources', 'learn'),
+      ...(hasData ? [link('Tracker', 'tracker', 'app'), link('Dashboard', 'dashboard', 'app')] : []),
+      link('Workout', 'workout', 'app'),
+    ]
+  }, [view, hasData])
 
   useEffect(() => {
     if (view !== 'tracker' || !hasData || showOnboarding || confirmReset) return

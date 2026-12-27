@@ -16,13 +16,14 @@ const Install = lazy(() => import('@/views/Install').then(m => ({ default: m.Ins
 const Landing = lazy(() => import('@/views/Landing').then(m => ({ default: m.Landing })))
 const Resources = lazy(() => import('@/views/Resources').then(m => ({ default: m.Resources })))
 const Templates = lazy(() => import('@/views/Templates').then(m => ({ default: m.Templates })))
+const Workout = lazy(() => import('@/views/Workout').then(m => ({ default: m.Workout })))
 const Tracker = lazy(() => import('@/views/Tracker').then(m => ({ default: m.Tracker })))
 
 export default function App() {
   const arc = useArc()
   const {
     backupBeforeReset, canvasRef, confirmReset, dayPct, dismissInstallHint, downloadImage, effectiveHabits, end, entries,
-    entriesBroken, hasData, installEvent, justUpdated, nativeShare, overlayProps, longDate, quote,
+    entriesBroken, goTo, hasData, installEvent, justUpdated, nativeShare, overlayProps, longDate, quote,
     recommended, resetAll, runHeadline, runLabel, setupWarmUp, resetting, runInstall, selectedDate, setBackupBeforeReset,
     setConfirmReset, setJustUpdated, setResetting, setSelectedDate, setShareOpen, shareOpen, shareToWhatsApp, shareToX,
     showInstallHint, showOnboarding, showScrollTop, start, startOnboarding, stats, totalDays, view,
@@ -38,7 +39,8 @@ export default function App() {
         )}
         {justUpdated && (
           <div role="status" aria-live="polite" className="bg-zinc-900 border-b border-zinc-800 px-5 py-2 flex items-center justify-center gap-3 text-[13px] text-zinc-300">
-            <span>Updated. Your arc is untouched.</span>
+            <span>Updated to v{import.meta.env.VITE_APP_VERSION}. Your arc is untouched.</span>
+            {view !== 'workout' && <button onClick={() => { setJustUpdated(false); goTo('workout') }} className="underline decoration-zinc-600 hover:text-white transition">New: workout plans</button>}
             <button onClick={() => setJustUpdated(false)} aria-label="Dismiss" className="w-8 h-8 grid place-items-center rounded-full text-zinc-500 hover:text-white hover:bg-zinc-800 transition"><X size={14} /></button>
           </div>
         )}
@@ -83,6 +85,7 @@ export default function App() {
           {view === 'about' && <About arc={arc} />}
           {view === 'install' && <Install arc={arc} />}
           {view === 'feedback' && <Feedback />}
+          {view === 'workout' && <Workout arc={arc} />}
           {(view === 'tracker' || view === 'dashboard') && !hasData && (
             <main id="main" className="max-w-[1040px] mx-auto px-5 sm:px-6 py-12">
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-8 text-center">
@@ -92,7 +95,10 @@ export default function App() {
                 <p className="mt-1.5 text-[13px] leading-6 text-zinc-500 max-w-[420px] mx-auto">
                   {setupWarmUp ? `Setup starts you today and runs a warm-up to ${longDate(setupWarmUp.end)}, then offers you the winter arc.` : `Setup starts you on ${longDate(recommended.start)}. Any other dates work too.`}
                 </p>
-                <button onClick={startOnboarding} className={buttonClass('primary', 'lg', 'mt-6')}>Start your arc <ArrowRight size={14} /></button>
+                <div className="mt-6 flex flex-col sm:flex-row items-center justify-center gap-3">
+                  <button onClick={startOnboarding} className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}>Start your arc <ArrowRight size={14} /></button>
+                  <button onClick={() => goTo('workout')} className={buttonClass('ghost', 'lg', 'w-full sm:w-auto')}>Track workouts only</button>
+                </div>
               </div>
             </main>
           )}
@@ -145,7 +151,7 @@ export default function App() {
 
         <AnimatePresence>
           {showScrollTop && (
-            <motion.button initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="fixed right-5 z-40 w-11 h-11 rounded-full border border-zinc-800 bg-zinc-900/90 backdrop-blur text-zinc-300 grid place-items-center shadow-lg hover:bg-zinc-800 hover:text-white transition" style={{ bottom: showInstallHint && view === 'landing' ? 'calc(12rem + env(safe-area-inset-bottom))' : 'calc(1.25rem + env(safe-area-inset-bottom))' }}>
+            <motion.button initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="fixed right-5 z-40 w-11 h-11 rounded-full border border-zinc-800 bg-zinc-900/90 backdrop-blur text-zinc-300 grid place-items-center shadow-lg hover:bg-zinc-800 hover:text-white transition" style={{ bottom: showInstallHint && view === 'landing' ? 'calc(12rem + env(safe-area-inset-bottom))' : view === 'workout' ? 'calc(6.5rem + env(safe-area-inset-bottom))' : 'calc(1.25rem + env(safe-area-inset-bottom))' }}>
               <ArrowUp size={16} />
             </motion.button>
           )}

@@ -9,6 +9,7 @@ export const ROUTES: Record<string, View> = {
   '/feedback': 'feedback',
   '/tracker': 'tracker',
   '/dashboard': 'dashboard',
+  '/workout': 'workout',
 }
 
 export const PATHS = Object.fromEntries(

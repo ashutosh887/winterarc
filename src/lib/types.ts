@@ -58,7 +58,84 @@ export interface Reminders {
 
 export type View =
   | 'landing' | 'about' | 'templates' | 'resources'
-  | 'install' | 'feedback' | 'tracker' | 'dashboard'
+  | 'install' | 'feedback' | 'tracker' | 'dashboard' | 'workout'
+
+export type WorkoutKind = 'strength' | 'run' | 'cardio' | 'recovery'
+
+export interface WorkoutExercise {
+  id: string
+  name: string
+  /** Free text such as '3 × 8–10' or '20–30 min'. Shown as written, never parsed. */
+  dose: string
+  targets?: string
+  note?: string
+  /** A short label such as 'Warm-up' or 'Optional', shown beside the name. */
+  tag?: string
+  /** The parts of a block, each with its own count, e.g. 'Leg swings, 10 each side'. */
+  steps?: string[]
+}
+
+export interface BodyweightTarget {
+  id: string
+  name: string
+  amount: string
+  /** How to break the amount up, or what counts. */
+  how?: string
+  /** Days a week: the least that keeps it on target and the most worth doing. */
+  min: number
+  max: number
+  /** When to leave it out because the gym session already covers it. */
+  skip?: string
+}
+
+export interface BodyweightGroup {
+  title: string
+  targets: BodyweightTarget[]
+}
+
+/** Dates each bodyweight target was logged, keyed by target id. */
+export type BodyweightLog = Record<string, ISODate[]>
+
+export interface WorkoutDay {
+  id: string
+  title: string
+  goal: string
+  kind: WorkoutKind
+  exercises: WorkoutExercise[]
+  /** What to do instead when the equipment is taken. */
+  swaps?: string
+}
+
+export interface WorkoutPlan {
+  name: string
+  days: WorkoutDay[]
+}
+
+/** A plan that ships with the app. Somebody picks one, or copies one to edit. */
+export interface BuiltInPlan {
+  id: string
+  summary: string
+  plan: WorkoutPlan
+}
+
+export interface WorkoutLogEntry {
+  date: ISODate
+  dayId: string
+  title: string
+  cycle: number
+}
+
+/**
+ * Where somebody is in the rotation. Sessions are numbered, not dated, so a
+ * missed day leaves `done` untouched and the next session is simply the first
+ * one without a date. `checks` only holds ticked exercises, like `DayEntry`.
+ */
+export interface WorkoutProgress {
+  cycle: number
+  done: Record<string, ISODate>
+  checks: Record<string, Record<string, boolean>>
+  log: WorkoutLogEntry[]
+}
 
 export type ChallengeMetric = 'checks' | 'perfect' | 'streak' | 'pct'
 

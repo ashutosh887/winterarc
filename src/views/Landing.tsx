@@ -24,6 +24,12 @@ export function Landing({ arc }: { arc: Arc }) {
               {heroReady && <QuietBoundary><Suspense fallback={null}><ThreeHero /></Suspense></QuietBoundary>}
               <div className="max-w-[1040px] mx-auto px-5 sm:px-6 min-h-[calc(100svh-3.5rem-env(safe-area-inset-top))] flex flex-col justify-center py-16">
               <motion.div variants={stagger} initial="hidden" animate="show" className="text-center">
+                <motion.div variants={fadeUp} className="mb-7">
+                  <button onClick={() => goTo('workout')} className="inline-flex items-center gap-2 min-h-9 rounded-full border border-zinc-800 bg-zinc-900/80 backdrop-blur pl-1.5 pr-3.5 text-[12px] text-zinc-300 hover:border-zinc-700 hover:text-white transition">
+                    <span className="rounded-full bg-white text-zinc-900 px-2 py-0.5 text-[10px] font-mono font-bold">New</span>
+                    Workout plans you tick off <ArrowRight size={12} />
+                  </button>
+                </motion.div>
                 <motion.h1 variants={fadeUp} className="font-[800] tracking-[-0.045em] leading-[0.88] text-[48px] min-[380px]:text-[56px] sm:text-[88px] lg:text-[104px] text-white">
                   Lock in while<br />
                   they coast.
@@ -37,16 +43,21 @@ export function Landing({ arc }: { arc: Arc }) {
 
                 <motion.div variants={fadeUp} className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
                   {hasData ? (
-                    <button onClick={() => goTo('tracker')} className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}>
-                      Open tracker <ArrowRight size={16} />
-                    </button>
+                    <>
+                      <button onClick={() => goTo('tracker')} className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}>
+                        Open tracker <ArrowRight size={16} />
+                      </button>
+                      <button onClick={() => goTo('workout')} className={buttonClass('ghost', 'lg', 'w-full sm:w-auto')}>
+                        <Dumbbell size={15} /> Open workout
+                      </button>
+                    </>
                   ) : (
                     <>
                       <button onClick={startOnboarding} className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}>
                         Start your arc <ArrowRight size={16} />
                       </button>
-                      <button onClick={() => goTo('templates')} className={buttonClass('ghost', 'lg', 'w-full sm:w-auto')}>
-                        Browse templates
+                      <button onClick={() => goTo('workout')} className={buttonClass('ghost', 'lg', 'w-full sm:w-auto')}>
+                        <Dumbbell size={15} /> Track workouts only
                       </button>
                     </>
                   )}
@@ -159,6 +170,43 @@ export function Landing({ arc }: { arc: Arc }) {
               <p className="mt-1.5 text-sm text-zinc-500 max-w-[560px]">The grid is the point. Everything else is optional.</p>
 
               <div className="mt-8 space-y-6">
+                <div className="rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden grid md:grid-cols-2 md:min-h-[280px]">
+                  <div className="p-5 sm:p-6 flex flex-col justify-center">
+                    <div className="flex items-center gap-3">
+                      <IconChip icon={Dumbbell} active />
+                      <span className="rounded-full border border-zinc-700 px-2 py-0.5 text-[10px] font-mono text-zinc-300">New in v{import.meta.env.VITE_APP_VERSION}</span>
+                    </div>
+                    <h3 className="mt-3 text-[15px] font-semibold text-white">A workout plan you tick off</h3>
+                    <p className="mt-2 text-[14px] leading-6 text-zinc-400">Three plans to pick from, or copy one and make it yours. Sessions are numbered, not dated, so a missed day never restarts anything. Finishing one ticks the training habit in your arc.</p>
+                    <div className="mt-4 text-[11px] font-mono text-zinc-500">Works without an arc · Weekly bodyweight targets</div>
+                    <button onClick={() => goTo('workout')} className={buttonClass('secondary', 'sm', 'mt-5 self-start')}>Open the workout plan <ArrowRight size={14} /></button>
+                  </div>
+                  <div className="bg-zinc-950 p-5 sm:p-6 grid place-items-center" aria-hidden>
+                    <div className="w-full max-w-[340px]">
+                      <div className="flex items-center justify-between text-[11px] font-mono text-zinc-500"><span>Cycle 1</span><span>Next up: Day 3</span></div>
+                      <div className="mt-2 grid grid-cols-7 gap-1.5">
+                        {[1, 2, 3, 4, 5, 6, 7].map(n => (
+                          <span key={n} className={`h-9 rounded-lg border grid place-items-center text-[12px] font-mono font-bold ${n < 3 ? 'bg-white border-white text-zinc-900' : n === 3 ? 'border-zinc-500 text-white' : 'border-zinc-800 text-zinc-600'}`}>
+                            {n < 3 ? <Check size={13} /> : n}
+                          </span>
+                        ))}
+                      </div>
+                      <div className="mt-3 space-y-1.5">
+                        {[
+                          { n: 'Barbell bench press', d: '3 × 6–8', on: true },
+                          { n: 'Chest-supported row', d: '3 × 8–10', on: true },
+                          { n: 'Lat pulldown', d: '2 × 8–12', on: false },
+                        ].map(r => (
+                          <div key={r.n} className={`flex items-center gap-2.5 rounded-xl border px-3 py-2 text-[13px] ${r.on ? 'bg-white text-zinc-900 border-white' : 'bg-zinc-900 text-zinc-300 border-zinc-800'}`}>
+                            <span className={`w-4 h-4 shrink-0 rounded-full border grid place-items-center ${r.on ? 'bg-zinc-900 text-white border-zinc-900' : 'border-zinc-700'}`}>{r.on ? <Check size={10} /> : null}</span>
+                            <span className="font-medium truncate">{r.n}</span>
+                            <span className="ml-auto shrink-0 font-mono text-[12px]">{r.d}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
                 <div className="rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden grid md:grid-cols-2 md:min-h-[280px]">
                   <div className="p-5 sm:p-6 flex flex-col justify-center">
                     <IconChip icon={Check} active />

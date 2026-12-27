@@ -14,6 +14,7 @@ Live: https://trywinterarc.vercel.app
 - A grid for the whole run, per habit rings, streaks, perfect days and completion.
 - Achievements that unlock against checks, perfect days, streaks and percentage.
 - A share card rendered to PNG in the browser, with the quote and its author.
+- A workout page with three plans to pick from or copy and edit, a checklist per session, and weekly bodyweight targets. Finishing a session ticks the training habit in your arc.
 - Export to JSON and CSV, plus a copyable prompt for feeding your run to an LLM.
 - Installable. It is a PWA, opens on the tracker, and works with no network.
 
@@ -78,7 +79,7 @@ wherever the app runs, local dev included. Leave it blank and no analytics scrip
 
 ## Routes
 
-`/` landing, `/winter-arc`, `/templates`, `/resources`, `/install`, `/feedback`, `/tracker`,
+`/` landing, `/winter-arc`, `/templates`, `/resources`, `/install`, `/feedback`, `/workout`, `/tracker`,
 `/dashboard`. Real paths, no router dependency. `vercel.json` rewrites non asset paths to `index.html`.
 
 ## Contributing

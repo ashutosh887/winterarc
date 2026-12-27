@@ -21,6 +21,7 @@ export function AppFooter({ arc }: { arc: Arc }) {
               <button onClick={() => goTo('about')} className="inline-flex items-center justify-start w-full min-h-11 px-3 -mx-3 rounded-lg text-[13px] text-zinc-400 hover:text-white hover:bg-zinc-900 transition">What is a winter arc</button>
               <button onClick={() => goTo('templates')} className="inline-flex items-center justify-start w-full min-h-11 px-3 -mx-3 rounded-lg text-[13px] text-zinc-400 hover:text-white hover:bg-zinc-900 transition">Templates</button>
               <button onClick={() => goTo('resources')} className="inline-flex items-center justify-start w-full min-h-11 px-3 -mx-3 rounded-lg text-[13px] text-zinc-400 hover:text-white hover:bg-zinc-900 transition">Resources</button>
+              <button onClick={() => goTo('workout')} className="inline-flex items-center justify-start w-full min-h-11 px-3 -mx-3 rounded-lg text-[13px] text-zinc-400 hover:text-white hover:bg-zinc-900 transition">Workout plan</button>
               <button onClick={() => goTo('install')} className="inline-flex items-center justify-start w-full min-h-11 px-3 -mx-3 rounded-lg text-[13px] text-zinc-400 hover:text-white hover:bg-zinc-900 transition">Install as app</button>
             </div>
           </div>
@@ -36,7 +37,7 @@ export function AppFooter({ arc }: { arc: Arc }) {
         </div>
         <div className="mt-10 pt-5 border-t border-zinc-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-[11px] font-mono text-zinc-500">
           <span>&copy; {new Date().getFullYear()} {site.author.name}. MIT licensed.</span>
-          <span>v{import.meta.env.VITE_APP_VERSION}</span>
+          <a href={site.support.github + '/releases'} target="_blank" rel="noreferrer" className="hover:text-white transition">v{import.meta.env.VITE_APP_VERSION} · What’s new</a>
           <span>Local-first. No account.</span>
         </div>
       </div>
