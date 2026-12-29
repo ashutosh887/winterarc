@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Bell, BellOff, Check, ChevronDown, ChevronLeft, ChevronRight, Flame, Info, Share2, Snowflake } from 'lucide-react'
+import { Bell, BellOff, Check, ChevronDown, ChevronLeft, ChevronRight, Flame, Info, Moon, Share2, Snowflake } from 'lucide-react'
 import type { Arc } from '@/hooks/useArc'
 import { Disclosure } from '@/components/app/Disclosure'
 import { DataCard } from '@/components/app/DataCard'
@@ -64,6 +64,7 @@ function CheckIn({ arc }: { arc: Arc }) {
   } = arc
   const cap = today < end ? today : end
   const entry = entries[selectedDate] || {}
+  const rest = arcStarted && !isActiveDay(selectedDate)
   return (
     <section aria-labelledby="checkin-title" className={`${CARD} p-4`}>
       <div className="flex items-center justify-between gap-3">
@@ -75,7 +76,11 @@ function CheckIn({ arc }: { arc: Arc }) {
               : `${runName} · day ${daysBetween(start, selectedDate)} of ${totalDays}${!isActiveDay(selectedDate) ? ' · rest day' : ''}`}
           </div>
         </div>
-        <Ring pct={dailyPct} size={44} stroke={3}><span className={`text-[11px] font-mono font-bold ${dayComplete ? 'text-win' : 'text-zinc-300'}`}>{dayComplete ? <Check size={14} /> : `${dailyPct}%`}</span></Ring>
+        <Ring pct={rest && !dayDoneCount ? 0 : dailyPct} size={44} stroke={3}>
+          <span className={`text-[11px] font-mono font-bold ${dayComplete ? 'text-win' : 'text-zinc-300'}`}>
+            {dayComplete ? <Check size={14} /> : rest && !dayDoneCount ? <Moon size={14} className="text-zinc-500" /> : `${dailyPct}%`}
+          </span>
+        </Ring>
       </div>
 
       {!arcStarted ? (
@@ -135,10 +140,12 @@ function CheckIn({ arc }: { arc: Arc }) {
             <span className="min-w-0 flex-1 text-xs font-mono truncate">
               {dayComplete
                 ? <span className="text-win inline-flex items-center gap-1"><Check size={12} /> Perfect day</span>
-                : <span className="text-zinc-400">{dayDoneCount} of {selectedHabits.length} done</span>}
+                : rest && !dayDoneCount
+                  ? <span className="text-zinc-500">Rest day. Nothing is owed.</span>
+                  : <span className="text-zinc-400">{dayDoneCount} of {selectedHabits.length} done</span>}
             </span>
             {selectedDate !== cap && <button onClick={() => setSelectedDate(cap)} className={buttonClass('ghost', 'sm')}>Today</button>}
-            <button disabled={selectedIsFuture || selectedHabits.length === 0} onClick={() => toggleDay(selectedDate)} className={buttonClass(dayComplete ? 'ghost' : 'primary', 'sm')}>
+            <button disabled={selectedIsFuture || selectedHabits.length === 0} onClick={() => toggleDay(selectedDate)} className={buttonClass(dayComplete || rest ? 'ghost' : 'primary', 'sm')}>
               {dayComplete ? 'Uncheck all' : 'Mark all done'}
             </button>
           </div>

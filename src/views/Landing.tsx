@@ -172,7 +172,7 @@ export function Landing({ arc }: { arc: Arc }) {
                 {Array.from({ length: 31 }, (_, i) => {
                   const rest = i % 7 === 6
                   const v = rest ? 'rest' : i < 10 ? 'perfect' : i < 12 ? 'partial' : i < 13 ? 'miss' : i < 14 ? 'perfect' : 'future'
-                  const cls = v === 'perfect' ? 'bg-white border-white' : v === 'partial' ? 'bg-zinc-300 border-zinc-300' : v === 'miss' ? 'bg-red-500/15 border-red-500/20' : v === 'rest' ? 'bg-zinc-950 border-zinc-800/70' : 'bg-zinc-900 border-zinc-800/60'
+                  const cls = v === 'perfect' ? 'bg-white border-white' : v === 'partial' ? 'bg-zinc-300 border-zinc-300' : v === 'miss' ? 'bg-red-500/15 border-red-500/20' : v === 'rest' ? 'bg-zinc-950 border-zinc-800/70' : 'bg-zinc-800/40 border-zinc-800'
                   return <div key={i} className={`h-7 sm:h-8 rounded-md border ${cls}`} />
                 })}
               </div>
@@ -270,10 +270,8 @@ export function Landing({ arc }: { arc: Arc }) {
             <IconChip icon={Snowflake} />
             <h3 className="mt-3 text-[15px] font-semibold text-white">Winter arc, built in</h3>
             <p className="mt-2 text-[14px] leading-6 text-zinc-400">On a year plan, October 1 to December 31 is counted twice: once in your year and once as a winter arc with its own streak. Nothing to set up, and nothing resets.</p>
-            <div className="mt-auto pt-4 flex items-center gap-3 text-[11px] font-mono text-zinc-500">
-              <span className="min-w-0 flex-1">{seasonNote}</span>
-              <NavLink to="about" go={goTo} className="shrink-0 inline-flex items-center min-h-11 text-zinc-300 underline decoration-zinc-700 hover:text-white transition">What it is</NavLink>
-            </div>
+            <div className="mt-auto pt-4 text-[11px] font-mono text-zinc-500">{seasonNote}</div>
+            <NavLink to="about" go={goTo} className={buttonClass('secondary', 'sm', 'mt-3 self-start')}>What a winter arc is <ArrowRight size={14} /></NavLink>
           </div>
           <div className={`${CARD} p-5 sm:p-6 flex flex-col`}>
             <IconChip icon={Bell} />

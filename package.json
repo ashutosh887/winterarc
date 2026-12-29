@@ -2,6 +2,25 @@
   "name": "winnerarc",
   "private": true,
   "version": "2.0.0",
+  "description": "A habit tracker for the whole year, winter arc included. No account. Your data stays in your browser.",
+  "homepage": "https://winnerarc.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ashutosh887/winnerarc.git"
+  },
+  "bugs": "https://github.com/ashutosh887/winnerarc/issues",
+  "license": "MIT",
+  "author": "Ashutosh Jha (https://ashutosh887.in)",
+  "keywords": [
+    "habit-tracker",
+    "winter-arc",
+    "pwa",
+    "offline-first",
+    "local-first",
+    "workout-tracker",
+    "react",
+    "vite"
+  ],
   "type": "module",
   "scripts": {
     "dev": "vite",

@@ -4,22 +4,27 @@ import { Logo } from '@/components/app/Ring'
 import { NavLink } from '@/components/app/NavLink'
 import type { Arc } from '@/hooks/useArc'
 import type { View } from '@/lib/types'
-import { daysBetween } from '@/lib/date'
+import { daysBetween, yearNum, yearRange } from '@/lib/date'
 
 const LINK = 'inline-flex items-center min-h-10 text-[14px] text-zinc-400 hover:text-white transition'
 
 /**
- * The run at the size of a footer: one square a day for a short run, a bar for
- * a long one. It shows the plan setup would start when there is none yet.
+ * The run at the size of a footer. One square a day when the run is a month to
+ * a season long, a bar otherwise. With no plan it shows the calendar year.
  */
 function RunStrip({ arc }: { arc: Arc }) {
-  const { end, goTo, hasData, longDate, runName, start, startOnboarding, today } = arc
+  const { goTo, hasData, longDate, runName, startOnboarding, today } = arc
+  // With no plan there is no run to show, so the strip shows where the calendar year is.
+  const year = yearRange(yearNum(today))
+  const start = hasData ? arc.start : year.start
+  const end = hasData ? arc.end : year.end
   const total = Math.max(1, daysBetween(start, end))
   const day = today < start ? 0 : today > end ? total : daysBetween(start, today)
-  const name = runName
+  const name = hasData ? runName : String(yearNum(today))
   const label = day === 0 ? `${name} starts ${longDate(start)}` : today > end ? `${name} is done` : `${name}, day ${day} of ${total}`
   const left = day === 0 ? `${daysBetween(today, start) - 1} days to go` : today > end ? `${total} days` : `${total - day} left`
-  const squares = total <= 124
+  // One square a day only reads well for a run of a month to a season. Shorter or longer gets a bar.
+  const squares = total >= 28 && total <= 124
 
   return (
     <button
