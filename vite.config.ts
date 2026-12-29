@@ -16,8 +16,6 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           if (id.includes('node_modules')) {
-            if (id.includes('three') || id.includes('@react-three')) return 'three'
-            if (id.includes('framer-motion')) return 'motion'
             if (id.includes('radix-ui') || id.includes('lucide-react')) return 'ui'
             return 'vendor'
           }
@@ -53,8 +51,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
-        // The 3D hero, the share image and the font subsets no page here needs are fetched on demand, not on install.
-        globIgnores: ['**/ThreeHero-*.js', '**/three-*.js', '**/sw-notify.js', '**/og-image.png', '**/geist-cyrillic*', '**/geist-vietnamese*'],
+        // The share image and the font subsets no page here needs are fetched on demand, not on install.
+        globIgnores: ['**/sw-notify.js', '**/og-image.png', '**/geist-cyrillic*', '**/geist-vietnamese*'],
         importScripts: ['/sw-notify.js'],
         navigateFallbackDenylist: [/^\/(robots\.txt|sitemap\.xml|manifest\.webmanifest)$/],
         cleanupOutdatedCaches: true,

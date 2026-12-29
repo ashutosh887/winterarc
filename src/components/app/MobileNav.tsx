@@ -1,5 +1,4 @@
 import type { ComponentType } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, BookOpen, Compass, Dumbbell, LayoutGrid, ListChecks, Pencil, Snowflake, Star } from 'lucide-react'
 import type { Arc } from '@/hooks/useArc'
 import type { View } from '@/lib/types'
@@ -13,22 +12,19 @@ const ROW = 'w-full h-12 px-3 rounded-xl flex items-center gap-3 text-[15px] tex
 
 export function MobileNav({ arc }: { arc: Arc }) {
   const { hasData, mobileMenuOpen, navLinks, setMobileMenuOpen, stars, startOnboarding } = arc
+  if (!mobileMenuOpen) return null
   return (
-    <AnimatePresence>
-      {mobileMenuOpen && (
         <>
-          <motion.div
-            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            transition={{ duration: 0.15 }}
+          <div
+            data-fade
             onClick={() => setMobileMenuOpen(false)}
             className="lg:hidden fixed inset-0 z-20 bg-zinc-950/60 backdrop-blur-sm"
             style={{ top: 'calc(3.5rem + env(safe-area-inset-top))' }}
             aria-hidden="true"
           />
-          <motion.nav
+          <nav
             aria-label="Menu"
-            initial={{ opacity: 0, y: -8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2, ease: [0.25, 0.1, 0.25, 1] }}
+            data-drop
             className="lg:hidden fixed z-30 left-0 right-0 sm:left-auto sm:right-6 sm:w-[300px] sm:mt-2 bg-zinc-950 border-b sm:border sm:rounded-2xl border-zinc-800 shadow-2xl px-3 pt-2 pb-3"
             style={{ top: 'calc(3.5rem + env(safe-area-inset-top))' }}
           >
@@ -66,9 +62,7 @@ export function MobileNav({ arc }: { arc: Arc }) {
                 <span className="ml-auto text-[11px] font-mono text-zinc-600 tabular-nums">{stars !== null ? stars.toLocaleString() : `v${import.meta.env.VITE_APP_VERSION}`}</span>
               </a>
             </div>
-          </motion.nav>
+          </nav>
         </>
-      )}
-    </AnimatePresence>
   )
 }

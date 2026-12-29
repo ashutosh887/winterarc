@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import { ArrowRight, Check, X } from 'lucide-react'
-import { motion } from 'framer-motion'
 import type { Arc } from '@/hooks/useArc'
 import type { Tier } from '@/lib/types'
 import { ALL_WEEKDAYS, WEEKDAYS, daysBetween } from '@/lib/date'
@@ -25,8 +24,8 @@ export function OnboardingDialog({ arc }: { arc: Arc }) {
   const reminderSummary = REMINDER_SLOTS.filter(s => tmpReminders[s]).map(s => clockLabel(tmpReminders[s])).join(' · ') || 'Off'
   const chosenCount = PRESETS.filter(p => tmpSelected.has(p.id)).length + customList.length
   return (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} {...overlayProps(() => setShowOnboarding(false))} className="fixed inset-0 z-50 flex items-center justify-center px-3 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-zinc-950/80 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Set up your arc">
-            <motion.div initial={{ opacity: 0, scale: 0.97, y: 8 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97, y: 8 }} transition={{ type: 'spring', damping: 24, stiffness: 260 }} onClick={e => e.stopPropagation()} className="w-full max-w-[760px] max-h-full flex flex-col overscroll-contain rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl">
+          <div {...overlayProps(() => setShowOnboarding(false))} className="fixed inset-0 z-50 flex items-center justify-center px-3 sm:px-6 pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-zinc-950/80 backdrop-blur-xl" role="dialog" aria-modal="true" aria-label="Set up your arc">
+            <div onClick={e => e.stopPropagation()} className="w-full max-w-[760px] max-h-full flex flex-col overscroll-contain rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl">
               <div className="shrink-0 flex items-center justify-between gap-3 px-4 sm:px-6 pt-4 sm:pt-5 pb-3 border-b border-zinc-800"><div className="flex items-center gap-2 min-w-0"><Logo size={24} /><span className="font-semibold tracking-[0.16em] text-[13px] text-white truncate">Set up your arc</span> <span className="shrink-0 text-xs font-mono text-zinc-500">Step {onboardStep}/2</span></div><button onClick={() => setShowOnboarding(false)} aria-label="Close" className="w-11 h-11 shrink-0 grid place-items-center rounded-full bg-zinc-800 text-zinc-400 hover:bg-zinc-700 hover:text-white transition"><X size={14} /></button></div>
               {onboardStep === 1 && (
                 <div className="flex-1 min-h-0 overflow-y-auto overscroll-contain px-4 sm:px-6 py-5">
@@ -250,7 +249,7 @@ export function OnboardingDialog({ arc }: { arc: Arc }) {
                   </div>
                 </div>
               )}
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
   )
 }

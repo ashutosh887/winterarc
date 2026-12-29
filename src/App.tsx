@@ -1,5 +1,4 @@
 import { lazy, Suspense } from 'react'
-import { AnimatePresence, MotionConfig, motion } from 'framer-motion'
 import { ArrowRight, ArrowUp, ImageDown, MessageCircle, MoreHorizontal, Share2, Smartphone, Snowflake, X } from 'lucide-react'
 import { addDays } from '@/lib/date'
 import { useArc } from '@/hooks/useArc'
@@ -31,7 +30,7 @@ export default function App() {
   } = arc
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <div className="min-h-[100dvh] bg-zinc-950">
         {entriesBroken && (
           <div role="alert" className="bg-red-500/10 border-b border-red-500/20 px-5 py-2.5 text-center text-[13px] text-red-200">
@@ -107,11 +106,9 @@ export default function App() {
           {view === 'tracker' && hasData && <Tracker arc={arc} />}
           {view === 'dashboard' && hasData && <Dashboard arc={arc} />}
         </Suspense>
-
-        <AnimatePresence>
           {shareOpen && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} {...overlayProps(() => setShareOpen(false))} className="fixed inset-0 z-50 grid place-items-center px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] bg-zinc-950/80 backdrop-blur" role="dialog" aria-modal="true" aria-label="Share your grid">
-              <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} onClick={e => e.stopPropagation()} className="w-full max-w-[440px] rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+            <div {...overlayProps(() => setShareOpen(false))} className="fixed inset-0 z-50 grid place-items-center px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] bg-zinc-950/80 backdrop-blur" role="dialog" aria-modal="true" aria-label="Share your grid">
+              <div onClick={e => e.stopPropagation()} className="w-full max-w-[440px] rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
                 <div className="flex items-start justify-between gap-3">
                   <div><h2 className="text-[22px] font-bold tracking-tight text-white">Post your grid</h2><p className="mt-1 text-sm text-zinc-400">{runHeadline}, {stats.pct}% done, streak {stats.streak}.</p></div>
                   <button onClick={() => setShareOpen(false)} aria-label="Close" className="w-11 h-11 -mt-2 -mr-2 shrink-0 grid place-items-center rounded-full text-zinc-500 hover:text-white hover:bg-zinc-800 transition"><X size={18} /></button>
@@ -123,15 +120,12 @@ export default function App() {
                   <button onClick={() => nativeShare()} className={buttonClass('ghost', 'md')}><MoreHorizontal size={15} /> More</button>
                 </div>
                 <p className="mt-4 text-[13px] leading-6 text-zinc-400">X and WhatsApp take text only, so the card downloads for you to attach.</p>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           )}
-        </AnimatePresence>
-
-        <AnimatePresence>
           {confirmReset && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} {...overlayProps(() => setConfirmReset(false))} className="fixed inset-0 z-50 grid place-items-center px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] bg-zinc-950/80 backdrop-blur" role="dialog" aria-modal="true" aria-label="Reset your arc">
-              <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.97 }} onClick={e => e.stopPropagation()} className="w-full max-w-[440px] rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
+            <div {...overlayProps(() => setConfirmReset(false))} className="fixed inset-0 z-50 grid place-items-center px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] bg-zinc-950/80 backdrop-blur" role="dialog" aria-modal="true" aria-label="Reset your arc">
+              <div onClick={e => e.stopPropagation()} className="w-full max-w-[440px] rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
                 <h2 className="text-[22px] font-bold tracking-tight text-white">Reset your arc</h2>
                 <p className="mt-2 text-sm leading-6 text-zinc-500">This removes every check in this browser, including the {stats.totalChecked} inside these dates. Nothing else holds a copy.</p>
                 <label className="mt-4 flex items-start gap-3 rounded-xl border border-zinc-800 bg-zinc-950 p-3 cursor-pointer">
@@ -142,26 +136,19 @@ export default function App() {
                   <button onClick={() => setConfirmReset(false)} className={buttonClass('ghost', 'md')}>Keep my arc</button>
                   <button disabled={resetting} onClick={() => { setResetting(true); resetAll() }} className={buttonClass('danger', 'md')}>{resetting ? 'Resetting' : 'Reset everything'}</button>
                 </div>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
           )}
-        </AnimatePresence>
 
-        <Suspense fallback={null}>
-          <AnimatePresence>{showOnboarding && <OnboardingDialog arc={arc} />}</AnimatePresence>
+        <Suspense fallback={null}>{showOnboarding && <OnboardingDialog arc={arc} />}
         </Suspense>
-
-        <AnimatePresence>
           {showScrollTop && (
-            <motion.button initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="fixed right-5 z-40 w-11 h-11 rounded-full border border-zinc-800 bg-zinc-900/90 backdrop-blur text-zinc-300 grid place-items-center shadow-lg hover:bg-zinc-800 hover:text-white transition" style={{ bottom: showInstallHint && view === 'landing' ? 'calc(12rem + env(safe-area-inset-bottom))' : view === 'workout' ? 'calc(6.5rem + env(safe-area-inset-bottom))' : 'calc(1.25rem + env(safe-area-inset-bottom))' }}>
+            <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" className="fixed right-5 z-40 w-11 h-11 rounded-full border border-zinc-800 bg-zinc-900/90 backdrop-blur text-zinc-300 grid place-items-center shadow-lg hover:bg-zinc-800 hover:text-white transition" style={{ bottom: showInstallHint && view === 'landing' ? 'calc(12rem + env(safe-area-inset-bottom))' : view === 'workout' ? 'calc(6.5rem + env(safe-area-inset-bottom))' : 'calc(1.25rem + env(safe-area-inset-bottom))' }}>
               <ArrowUp size={16} />
-            </motion.button>
+            </button>
           )}
-        </AnimatePresence>
-
-        <AnimatePresence>
           {showInstallHint && view === 'landing' && (
-            <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 20 }} className="fixed left-4 right-4 sm:left-auto sm:right-6 sm:w-[360px] z-40 rounded-2xl border border-zinc-800 bg-zinc-900/95 backdrop-blur p-4 shadow-xl" style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}>
+            <div className="fixed left-4 right-4 sm:left-auto sm:right-6 sm:w-[360px] z-40 rounded-2xl border border-zinc-800 bg-zinc-900/95 backdrop-blur p-4 shadow-xl" style={{ bottom: 'calc(1.25rem + env(safe-area-inset-bottom))' }}>
               <div className="flex items-start gap-3">
                 <span className="w-9 h-9 shrink-0 rounded-full bg-zinc-800 border border-zinc-700 grid place-items-center text-zinc-300"><Smartphone size={15} /></span>
                 <div className="min-w-0 flex-1">
@@ -174,13 +161,12 @@ export default function App() {
                 </div>
                 <button onClick={dismissInstallHint} aria-label="Dismiss" className="w-11 h-11 shrink-0 grid place-items-center rounded-full text-zinc-500 hover:text-white hover:bg-zinc-800 transition"><X size={14} /></button>
               </div>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
 
         <canvas ref={canvasRef} className="hidden" aria-hidden />
         <AppFooter arc={arc} />
       </div>
-    </MotionConfig>
+    </>
   )
 }

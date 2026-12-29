@@ -1,18 +1,28 @@
 import { ArrowRight, Bell, CalendarClock, Check, Dumbbell, ExternalLink, LayoutGrid, Moon, Target, Trophy, Zap } from 'lucide-react'
-import { motion } from 'framer-motion'
-import { Suspense, lazy } from 'react'
 import type { Arc } from '@/hooks/useArc'
-import QuietBoundary from '@/components/app/QuietBoundary'
-
-const ThreeHero = lazy(() => import('@/ThreeHero'))
-
 import { Eyebrow, IconChip, buttonClass } from '@/components/app/Surface'
 import { HabitIcon } from '@/components/app/HabitIcon'
 import { Ring } from '@/components/app/Ring'
-import { fadeUp, stagger } from '@/lib/motion'
+
+/** Three tilted orbits behind the headline. Plain SVG, so it costs no script and no GPU context. */
+function HeroArt() {
+  return (
+    <svg aria-hidden viewBox="0 0 800 500" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 -z-10 w-full h-full opacity-[0.22] pointer-events-none">
+      <g fill="none" stroke="#a1a1aa" strokeWidth="1">
+        <ellipse cx="400" cy="250" rx="190" ry="80" opacity="0.5" />
+        <ellipse cx="400" cy="250" rx="240" ry="100" opacity="0.38" transform="rotate(-12 400 250)" />
+        <ellipse cx="400" cy="250" rx="300" ry="126" opacity="0.26" transform="rotate(9 400 250)" />
+      </g>
+      <g fill="none" stroke="#e4e4e7" strokeWidth="1" opacity="0.75" strokeLinejoin="round">
+        <path d="M400 130 L504 190 L504 310 L400 370 L296 310 L296 190 Z" />
+        <path d="M400 130 L400 250 L504 310 M400 250 L296 310 M296 190 L400 250 L504 190" />
+      </g>
+    </svg>
+  )
+}
 
 export function Landing({ arc }: { arc: Arc }) {
-  const { goTo, hasData, heroReady, longDate, setupWarmUp, startOnboarding, today, winterArc } = arc
+  const { goTo, hasData, longDate, setupWarmUp, startOnboarding, today, winterArc } = arc
   const seasonNote = setupWarmUp
     ? `Winter arc starts ${longDate(winterArc.start)}. Start today as a warm-up and roll into it.`
     : today >= winterArc.start && today <= winterArc.end
@@ -20,28 +30,28 @@ export function Landing({ arc }: { arc: Arc }) {
       : `Winter arc runs ${longDate(winterArc.start)} to ${longDate(winterArc.end)}. That is a long wait, so setup starts you today instead.`
   return (
           <main id="main">
-            <section className="relative overflow-hidden aurora">
-              {heroReady && <QuietBoundary><Suspense fallback={null}><ThreeHero /></Suspense></QuietBoundary>}
+            <section className="relative isolate overflow-hidden aurora">
+              <HeroArt />
               <div className="max-w-[1040px] mx-auto px-5 sm:px-6 min-h-[calc(100svh-3.5rem-env(safe-area-inset-top))] flex flex-col justify-center py-16">
-              <motion.div variants={stagger} initial="hidden" animate="show" className="text-center">
-                <motion.div variants={fadeUp} className="mb-7">
+              <div data-stagger className="text-center">
+                <div data-rise className="mb-7">
                   <button onClick={() => goTo('workout')} className="inline-flex items-center gap-2 min-h-9 rounded-full border border-zinc-800 bg-zinc-900/80 backdrop-blur pl-1.5 pr-3.5 text-[12px] text-zinc-300 hover:border-zinc-700 hover:text-white transition">
                     <span className="rounded-full bg-white text-zinc-900 px-2 py-0.5 text-[10px] font-mono font-bold">New</span>
                     Workout plans you tick off <ArrowRight size={12} />
                   </button>
-                </motion.div>
-                <motion.h1 variants={fadeUp} className="font-[800] tracking-[-0.045em] leading-[0.88] text-[48px] min-[380px]:text-[56px] sm:text-[88px] lg:text-[104px] text-white">
+                </div>
+                <h1 data-rise className="font-[800] tracking-[-0.045em] leading-[0.88] text-[48px] min-[380px]:text-[56px] sm:text-[88px] lg:text-[104px] text-white">
                   Lock in while<br />
                   they coast.
-                </motion.h1>
-                <motion.p variants={fadeUp} className="mt-6 text-[18px] sm:text-[24px] font-medium text-zinc-400 max-w-[620px] mx-auto">
+                </h1>
+                <p data-rise className="mt-6 text-[18px] sm:text-[24px] font-medium text-zinc-400 max-w-[620px] mx-auto">
                   Disappear for 90 days. Come back unrecognizable.
-                </motion.p>
-                <motion.p variants={fadeUp} className="mt-4 max-w-[520px] mx-auto text-[15px] leading-6 text-zinc-500">
+                </p>
+                <p data-rise className="mt-4 max-w-[520px] mx-auto text-[15px] leading-6 text-zinc-500">
                   Pick a few habits. Check them off daily. Your habit data never leaves your browser.
-                </motion.p>
+                </p>
 
-                <motion.div variants={fadeUp} className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <div data-rise className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
                   {hasData ? (
                     <>
                       <button onClick={() => goTo('tracker')} className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}>
@@ -61,17 +71,17 @@ export function Landing({ arc }: { arc: Arc }) {
                       </button>
                     </>
                   )}
-                </motion.div>
+                </div>
 
-                <motion.p variants={fadeUp} className="mt-6 max-w-[520px] mx-auto text-[12px] leading-5 text-zinc-500">
+                <p data-rise className="mt-6 max-w-[520px] mx-auto text-[12px] leading-5 text-zinc-500">
                   {seasonNote}
-                </motion.p>
-              </motion.div>
+                </p>
+              </div>
               </div>
             </section>
 
             <section className="max-w-[1040px] mx-auto px-5 sm:px-6 py-12">
-              <motion.div initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-60px' }} transition={{ duration: 0.6, ease: [0.22,1,0.36,1] }} className="relative rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden">
+              <div data-rise className="relative rounded-2xl border border-zinc-800 bg-zinc-900 overflow-hidden">
                 <div className="flex items-center justify-between px-4 py-3 bg-zinc-950">
                   <div className="text-[11px] font-mono tracking-widest text-zinc-500">Preview</div>
                   <div className="text-[11px] font-mono text-zinc-600">Sample data · tap to start</div>
@@ -161,7 +171,7 @@ export function Landing({ arc }: { arc: Arc }) {
                   aria-label={hasData ? 'Open your tracker' : 'Start your arc'}
                   className="absolute inset-0 rounded-2xl transition hover:bg-white/[0.02] active:bg-white/[0.04]"
                 />
-              </motion.div>
+              </div>
             </section>
 
             <section id="features" className="max-w-[1040px] mx-auto px-5 sm:px-6 py-12 scroll-mt-[calc(3.5rem+env(safe-area-inset-top))]">
@@ -282,10 +292,10 @@ export function Landing({ arc }: { arc: Arc }) {
             </section>
 
             <section id="how" className="max-w-[1040px] mx-auto px-5 sm:px-6 py-12 scroll-mt-[calc(3.5rem+env(safe-area-inset-top))]">
-              <motion.div initial="hidden" whileInView="show" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
-                <motion.div variants={fadeUp} className="inline-flex items-center gap-2 text-[11px] font-mono tracking-widest text-zinc-500"><Zap size={12} /> How it works</motion.div>
-                <motion.h2 variants={fadeUp} className="mt-2 text-[22px] sm:text-[26px] font-bold tracking-tight text-white">Set it up once. Then it is ten seconds a day.</motion.h2>
-                <motion.p variants={fadeUp} className="mt-2 text-sm text-zinc-500 max-w-[560px]">Yes or no. No partial credit, no streak insurance.</motion.p>
+              <div data-stagger>
+                <div data-rise className="inline-flex items-center gap-2 text-[11px] font-mono tracking-widest text-zinc-500"><Zap size={12} /> How it works</div>
+                <h2 data-rise className="mt-2 text-[22px] sm:text-[26px] font-bold tracking-tight text-white">Set it up once. Then it is ten seconds a day.</h2>
+                <p data-rise className="mt-2 text-sm text-zinc-500 max-w-[560px]">Yes or no. No partial credit, no streak insurance.</p>
 
                 <div className="mt-8 grid sm:grid-cols-3 gap-6">
                   {[
@@ -293,13 +303,13 @@ export function Landing({ arc }: { arc: Arc }) {
                     { n: '02', t: 'Tap what you did', d: 'Backfill any past date. Forgetting to log is not the same as missing.' },
                     { n: '03', t: 'Watch the grid fill', d: 'Red stays red, and tomorrow stays locked until it arrives.' },
                   ].map(s => (
-                    <motion.div variants={fadeUp} key={s.n} className="flex gap-4">
+                    <div data-rise key={s.n} className="flex gap-4">
                       <div className="text-[13px] font-mono tracking-widest text-zinc-500 pt-0.5">{s.n}</div>
                       <div><div className="text-[14px] font-semibold text-white">{s.t}</div><div className="mt-2 text-[14px] leading-6 text-zinc-400">{s.d}</div></div>
-                    </motion.div>
+                    </div>
                   ))}
                 </div>
-              </motion.div>
+              </div>
             </section>
 
             <section className="max-w-[1040px] mx-auto px-5 sm:px-6 pt-4 pb-4">

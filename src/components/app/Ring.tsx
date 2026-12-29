@@ -1,5 +1,4 @@
-import type { ReactNode } from 'react'
-import { motion } from 'framer-motion'
+import type { CSSProperties, ReactNode } from 'react'
 
 export function Ring({ pct, size = 44, stroke = 4, light = false, children }: {
   pct: number
@@ -14,9 +13,10 @@ export function Ring({ pct, size = 44, stroke = 4, light = false, children }: {
     <div className="relative grid place-items-center" style={{ width: size, height: size }}>
       <svg width={size} height={size} className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={light ? '#d4d4d8' : '#27272a'} strokeWidth={stroke} />
-        <motion.circle
+        <circle
           cx={size / 2} cy={size / 2} r={r} fill="none" stroke={light ? '#18181b' : '#fafafa'} strokeWidth={stroke} strokeLinecap="round"
-          strokeDasharray={c} initial={{ strokeDashoffset: c }} animate={{ strokeDashoffset: c - (pct / 100) * c }} transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+          strokeDasharray={c} strokeDashoffset={c - (pct / 100) * c}
+          className="ring-arc" style={{ '--ring': c } as CSSProperties}
         />
       </svg>
       <div className="absolute inset-0 grid place-items-center">{children}</div>

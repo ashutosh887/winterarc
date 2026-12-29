@@ -1,5 +1,4 @@
 import { Bell, BellOff, Check, ChevronDown, ChevronLeft, ChevronRight, Info, Share2 } from 'lucide-react'
-import { motion } from 'framer-motion'
 import type { Arc } from '@/hooks/useArc'
 import { Disclosure } from '@/components/app/Disclosure'
 import { WorkoutNext } from '@/components/app/WorkoutNext'
@@ -8,7 +7,6 @@ import { IconChip, buttonClass } from '@/components/app/Surface'
 import { Ring } from '@/components/app/Ring'
 import { DEFAULT_REMINDERS, REMINDER_SLOTS, SLOT_LABELS, clockLabel } from '@/lib/reminders'
 import { addDays } from '@/lib/date'
-import { fadeUp, stagger } from '@/lib/motion'
 import { openNativePicker } from '@/lib/utils'
 import { Switch } from '@/components/ui/switch'
 
@@ -41,32 +39,32 @@ export function Tracker({ arc }: { arc: Arc }) {
                 </div>
               </div>
             )}
-            <motion.div initial="hidden" animate="show" variants={stagger} className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
-              <motion.div variants={fadeUp} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3 flex items-center gap-2.5">
+            <div data-stagger className="grid grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div data-rise className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3 flex items-center gap-2.5">
                 <Ring pct={dayPct} size={44} stroke={3}><span className="text-[11px] font-mono font-bold tabular-nums text-white">{dayPct}%</span></Ring>
                 <div className="min-w-0">
                   <div className="text-[11px] font-mono tracking-normal sm:tracking-widest text-zinc-400 truncate">{runLabel}</div>
                   <div className="text-[17px] font-bold text-white leading-tight tabular-nums">{stats.dayNum}</div>
                   <div className="text-[11px] font-mono text-zinc-400 truncate">{stats.remaining} left</div>
                 </div>
-              </motion.div>
-              <motion.div variants={fadeUp} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3 flex items-center gap-2.5">
+              </div>
+              <div data-rise className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3 flex items-center gap-2.5">
                 <Ring pct={stats.perfectPct} size={44} stroke={3}><span className="text-[11px] font-mono font-bold tabular-nums text-white">{stats.perfectPct}%</span></Ring>
                 <div className="min-w-0">
                   <div className="text-[11px] font-mono tracking-normal sm:tracking-widest text-zinc-400 truncate">Perfect days</div>
                   <div className="text-[17px] font-bold text-white leading-tight">{stats.perfect}<span className="text-xs font-mono text-zinc-500">/{stats.scheduled}</span></div>
                   <div className="text-[11px] font-mono text-zinc-400 truncate">of {stats.scheduled} days</div>
                 </div>
-              </motion.div>
-              <motion.div variants={fadeUp} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3 flex items-center gap-2.5">
+              </div>
+              <div data-rise className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3 flex items-center gap-2.5">
                 <Ring pct={stats.pct} size={44} stroke={3}><span className="text-xs font-bold tabular-nums text-white">{stats.pct}%</span></Ring>
                 <div className="min-w-0">
                   <div className="text-[11px] font-mono tracking-normal sm:tracking-widest text-zinc-400 truncate">Completion</div>
                   <div className="text-[17px] font-bold text-white leading-tight">{stats.totalChecked}<span className="text-xs font-mono text-zinc-500">/{stats.totalPossible}</span></div>
                   <div className="text-[11px] font-mono text-zinc-400 truncate">checks</div>
                 </div>
-              </motion.div>
-              <motion.div variants={fadeUp} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3 flex flex-col justify-center transition hover:border-zinc-700">
+              </div>
+              <div data-rise className="rounded-2xl border border-zinc-800 bg-zinc-900 p-3 flex flex-col justify-center transition hover:border-zinc-700">
                 <button onClick={() => setShareOpen(true)} aria-haspopup="dialog" className="w-full flex items-center gap-2.5 text-left rounded-xl">
                   <IconChip icon={Share2} size={44} />
                   <span className="min-w-0">
@@ -74,10 +72,10 @@ export function Tracker({ arc }: { arc: Arc }) {
                     <span className="block text-[13px] font-semibold text-white leading-tight">Post your grid</span>
                   </span>
                 </button>
-              </motion.div>
-            </motion.div>
+              </div>
+            </div>
 
-            <div className="mt-3 grid lg:grid-cols-[360px_1fr] gap-4 items-start">
+            <div className="mt-3 grid lg:grid-cols-[360px_1fr] gap-4 items-start [&>*]:min-w-0">
               <div className="lg:sticky lg:top-[calc(8.5rem+env(safe-area-inset-top))] z-10">
               <div className="rounded-2xl border border-zinc-800 bg-zinc-900 p-4">
                 <div className="flex items-center justify-between gap-3">
