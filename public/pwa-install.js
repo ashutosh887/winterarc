@@ -9,6 +9,8 @@
  * with no unsafe-inline, and an inline block would be dropped without a word.
  */
 (function () {
+  // Marks that scripts run, so the plain-HTML copy of the page meant for crawlers never flashes.
+  document.documentElement.className += ' js'
   window.waInstallPrompt = null
   window.addEventListener('beforeinstallprompt', function (e) {
     e.preventDefault()
