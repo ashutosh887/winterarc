@@ -11,12 +11,22 @@ npm run dev
 
 ## Where things live
 
-`src/lib/types.ts` holds the domain types. `src/hooks/useArc.ts` holds all arc
+`src/lib/types.ts` holds the domain types. `src/hooks/useArc.ts` holds all plan
 state, the derived stats and the actions, and every view reads that one `arc`
-object. `src/hooks/useWorkout.ts` does the same for the workout page, which only
+object. `src/lib/date.ts` decides the three plans (entire year, partial, winter arc)
+and when the winter arc is in season. `src/lib/site.ts` holds the product name and
+address, and the HTML head, sitemap, `robots.txt`, `llms.txt` and manifest are all
+built from it in `vite.config.ts`. `src/hooks/useWorkout.ts` does the same for the workout page, which only
 reaches into the arc to tick the training habit. `src/views/` has one component
 per route and `src/App.tsx` is the shell.
 Put logic in the hook, not in a view.
+
+## Stored data
+
+Everything a person logs lives in `localStorage` under the keys in `src/lib/storage.ts`.
+The day log is packed (`src/lib/log.ts`): one short string per year, one bitmask per day.
+Keep it small. A change to a stored shape needs a migration in `migrateStorage`, and it must
+never delete the old key before the new one is written.
 
 ## Before you push
 
