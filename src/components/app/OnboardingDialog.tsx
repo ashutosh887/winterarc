@@ -33,13 +33,16 @@ export function OnboardingDialog({ arc }: { arc: Arc }) {
   const close = () => setSetup(null)
   const dialog = useDialog(close, 'Set up your plan')
 
-  const years = useMemo(() => yearChoices(today), [today])
   const lengths = useMemo(() => partialChoices(today), [today])
   const winter = useMemo(() => winterChoice(today), [today])
 
   // A finished run is not offered back with its old dates: setup opens on what comes next.
   const editing = hasData && !!settings && !arcEnded
   const template = templates.find(t => t.id === setup?.template)
+  // Editing a year that is already under way keeps the day it started, or the days before today would drop out of it.
+  const years = useMemo(() => yearChoices(today).map(c => (
+    editing && settings.plan === 'year' && settings.end === c.range.end && settings.start < c.range.start ? { ...c, range: { start: settings.start, end: settings.end } } : c
+  )), [today, editing, settings])
   const [step, setStep] = useState(template ? 2 : 1)
   const [name, setName] = useState(settings?.name ?? '')
   const [plan, setPlan] = useState<Plan>(editing ? arc.plan : 'year')
@@ -146,13 +149,14 @@ export function OnboardingDialog({ arc }: { arc: Arc }) {
               {plan === 'year' && (
                 <div className="flex flex-wrap gap-2">
                   {years.map(c => {
-                    const on = range.end === c.range.end
-                    const left = daysBetween(c.range.start, c.range.end)
+                    const on = range.start === c.range.start && range.end === c.range.end
+                    const left = daysBetween(today, c.range.end)
+                    const note = c.range.start.slice(5) === '01-01' ? 'Jan 1 to Dec 31' : c.range.start === today ? `${left} days left` : `since ${longDate(c.range.start)}`
                     return (
                       <button key={c.id} type="button" onClick={() => pick(c)} className={chip(on)}>
                         {on && <Check size={12} />}
                         {c.label}
-                        <span className={on ? 'text-zinc-500' : 'text-zinc-500'}>· {c.range.start === today && c.range.start.slice(5) !== '01-01' ? `${left} days left` : 'Jan 1 to Dec 31'}</span>
+                        <span className="text-zinc-500">· {note}</span>
                       </button>
                     )
                   })}
