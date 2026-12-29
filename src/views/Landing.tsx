@@ -321,17 +321,22 @@ export function Landing({ arc }: { arc: Arc }) {
       </section>
 
       <section id="faq" className="max-w-[1040px] mx-auto px-5 sm:px-6 py-12 scroll-mt-[calc(3.5rem+env(safe-area-inset-top))]">
-        <Eyebrow icon={HelpCircle}>Questions</Eyebrow>
-        <h2 className="mt-2 text-[22px] sm:text-[26px] font-bold tracking-tight text-white">Short answers.</h2>
-        <div className="mt-6 grid md:grid-cols-2 gap-x-8">
-          {FAQ.map(f => (
-            <details key={f.q} className="group border-b border-zinc-800">
-              <summary className="flex items-center gap-3 min-h-[52px] py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[15px] font-medium text-white">
-                <span className="flex-1">{f.q}</span>
-                <span aria-hidden className="shrink-0 w-6 h-6 rounded-full border border-zinc-800 grid place-items-center text-zinc-400 text-[14px] leading-none transition-transform group-open:rotate-45">+</span>
-              </summary>
-              <p className="pb-4 pr-9 text-[14px] leading-6 text-zinc-400">{f.a}</p>
-            </details>
+        <Eyebrow icon={HelpCircle}>FAQ</Eyebrow>
+        <h2 className="mt-2 text-[22px] sm:text-[26px] font-bold tracking-tight text-white">Frequently asked questions</h2>
+        {/* Two fixed columns, so opening an answer never moves the questions beside it. */}
+        <div className="mt-6 grid md:grid-cols-2 gap-x-8 items-start">
+          {[FAQ.slice(0, Math.ceil(FAQ.length / 2)), FAQ.slice(Math.ceil(FAQ.length / 2))].map((col, i) => (
+            <div key={i}>
+              {col.map(f => (
+                <details key={f.q} className="group border-b border-zinc-800">
+                  <summary className="flex items-center gap-3 min-h-[52px] py-3 cursor-pointer list-none [&::-webkit-details-marker]:hidden text-[15px] font-medium text-white">
+                    <span className="flex-1">{f.q}</span>
+                    <span aria-hidden className="shrink-0 w-6 h-6 rounded-full border border-zinc-800 grid place-items-center text-zinc-400 text-[14px] leading-none transition-transform group-open:rotate-45">+</span>
+                  </summary>
+                  <p className="pb-4 pr-9 text-[14px] leading-6 text-zinc-400">{f.a}</p>
+                </details>
+              ))}
+            </div>
           ))}
         </div>
       </section>

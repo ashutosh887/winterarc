@@ -111,7 +111,7 @@ function staticPage(): string {
     '<ul><li><strong>Entire year.</strong> January 1 to December 31, or from today to the end of this year. The winter arc is counted inside it.</li><li><strong>Partial.</strong> 30, 60 or 90 days from today, or any two dates.</li><li><strong>Winter arc.</strong> October 1 to December 31. It can be started from mid August, with a warm-up, until the end of December.</li></ul>',
     '<h2>Pages</h2>',
     `<ul>${PAGES.map(p => `<li><a href="${p.path}">${esc(p.title)}</a>: ${esc(p.note)}</li>`).join('')}</ul>`,
-    '<h2>Questions</h2>',
+    '<h2>Frequently asked questions</h2>',
     ...FAQ.map(f => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`),
     '<p>This app needs JavaScript to run. Your habits are stored in your own browser and are never uploaded.</p>',
     '</div>',
@@ -141,7 +141,7 @@ function llmsTxt(): string {
     '',
     ...PAGES.map(p => `- [${p.title}](${SITE.url}${p.path}): ${p.note}`),
     '',
-    '## Questions',
+    '## FAQ',
     '',
     ...FAQ.flatMap(f => [`### ${f.q}`, '', f.a, '']),
   ].join('\n')

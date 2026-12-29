@@ -26,6 +26,7 @@ export const releases: Release[] = [
         'Hit rate, a map of the whole run and past runs on the stats page.',
         'Import a backup, so you can move to another phone or browser.',
         'A data card that shows how many bytes the app is storing.',
+        'On an iPhone, the install page has a button that opens it in Safari.',
       ] },
       { title: 'Changed', items: [
         'New name and a new address, winnerarc.vercel.app. The old one redirects.',
@@ -34,6 +35,7 @@ export const releases: Release[] = [
         'A habit added mid-plan counts from that day.',
         'The 3D hero and the animation library are gone. That is about 280 KB less to download.',
         'The accent is gold, and ice blue while the winter arc is running.',
+        'A tab left open now picks up a new version when you come back to it.',
         'Storage is per address, so what you logged at the old address does not move over. Start a new plan.',
       ] },
     ],

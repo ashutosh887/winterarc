@@ -1,4 +1,5 @@
 import type { CSSProperties } from 'react'
+import { ArrowUpRight } from 'lucide-react'
 import { site } from '@/config'
 import { Logo } from '@/components/app/Ring'
 import { NavLink } from '@/components/app/NavLink'
@@ -93,9 +94,18 @@ export function AppFooter({ arc }: { arc: Arc }) {
             <span className="rounded-full bg-zinc-800 px-2 py-0.5 font-mono text-[11px] text-zinc-200 tabular-nums">v{version}</span>
             Changelog
           </NavLink>
-          <span>
-            Made by <a href={site.author.url} target="_blank" rel="noreferrer" className="text-zinc-300 hover:text-white transition">{site.author.name}</a>. Free and MIT licensed, {new Date().getFullYear()}.
-          </span>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 pr-14 sm:pr-0">
+            <span>
+              Made by{' '}
+              <a href={site.author.url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 min-h-9 font-medium text-zinc-200 hover:text-white transition">
+                {site.author.alias} <ArrowUpRight size={12} className="text-zinc-500" />
+              </a>
+            </span>
+            <span aria-hidden className="text-zinc-700">·</span>
+            <a href={`${site.support.github}/blob/main/LICENSE`} target="_blank" rel="noreferrer" className="inline-flex items-center min-h-9 hover:text-zinc-300 transition">MIT license</a>
+            <span aria-hidden className="hidden sm:inline text-zinc-700">·</span>
+            <span className="w-full sm:w-auto">© {new Date().getFullYear()} {site.name}</span>
+          </div>
         </div>
       </div>
     </footer>
