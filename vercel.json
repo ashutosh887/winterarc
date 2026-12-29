@@ -1,5 +1,29 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/((?!sw\\.js$|sw-notify\\.js$|workbox-).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "trywinterarc.vercel.app"
+        }
+      ],
+      "destination": "https://winnerarc.vercel.app/$1",
+      "permanent": true
+    },
+    {
+      "source": "/((?!sw\\.js$|sw-notify\\.js$|workbox-).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "trywinnerarc.vercel.app"
+        }
+      ],
+      "destination": "https://winnerarc.vercel.app/$1",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/((?!assets/|.*\\.[a-zA-Z0-9]+$).*)",

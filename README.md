@@ -5,7 +5,7 @@
 A free habit tracker for the whole year, with a workout plan you tick off. The winter arc is one of
 its plans. Your data stays in your browser. No account, no backend, works offline.
 
-**[Open the app](https://trywinterarc.vercel.app)** · [Changelog](https://trywinterarc.vercel.app/changelog)
+**[Open the app](https://winnerarc.vercel.app)** · [Changelog](https://winnerarc.vercel.app/changelog)
 
 ![Today on a desktop](.github/screenshots/tracker.png)
 

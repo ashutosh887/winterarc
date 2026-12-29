@@ -7,6 +7,23 @@
  * This file is same-origin and loaded by URL, so it satisfies script-src 'self'.
  * Do not add anything here that needs the app bundle; this runs in the worker.
  */
+/*
+ * The app moved to winnerarc.vercel.app, and vercel.json redirects these two
+ * hosts there. A service worker already installed on one of them would keep
+ * serving its cached copy and never see that redirect, so here it removes
+ * itself. The next visit goes to the network and follows the redirect.
+ */
+var RETIRED_HOSTS = ['trywinterarc.vercel.app', 'trywinnerarc.vercel.app']
+if (RETIRED_HOSTS.indexOf(self.location.hostname) !== -1) {
+  self.addEventListener('install', function (event) {
+    event.waitUntil(
+      caches.keys()
+        .then(function (keys) { return Promise.all(keys.map(function (k) { return caches.delete(k) })) })
+        .then(function () { return self.registration.unregister() })
+    )
+  })
+}
+
 self.addEventListener('notificationclick', event => {
   event.notification.close()
   event.waitUntil((async () => {

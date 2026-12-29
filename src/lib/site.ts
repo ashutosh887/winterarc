@@ -6,7 +6,7 @@ export const SITE = {
   name: 'WinnerArc',
   /** The name the app shipped under through 1.x, kept for search and for people looking for it. */
   formerName: 'WinterArc',
-  url: 'https://trywinterarc.vercel.app',
+  url: 'https://winnerarc.vercel.app',
   tagline: 'Win the day. Stack the year.',
   title: 'WinnerArc: free habit tracker for the whole year, with winter arc mode',
   description: 'WinnerArc is a free habit tracker for the whole year. Pick a few daily habits, check them off, and watch the year fill in on a grid. Winter arc mode runs October to December. No account, works offline, and your data stays in your browser.',
