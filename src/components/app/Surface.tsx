@@ -54,7 +54,7 @@ export function Eyebrow({ icon: Icon, className, children }: {
 }) {
   return (
     <div className={cn('inline-flex items-center gap-2 text-[11px] font-mono tracking-widest text-zinc-500', className)}>
-      {Icon ? <Icon size={12} /> : null}
+      {Icon ? <Icon size={12} className="text-win" /> : null}
       {children}
     </div>
   )

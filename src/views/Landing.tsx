@@ -57,14 +57,14 @@ export function Landing({ arc }: { arc: Arc }) {
         <div className="max-w-[1040px] mx-auto px-5 sm:px-6 min-h-[calc(92svh-3.5rem-env(safe-area-inset-top))] flex flex-col justify-center py-14 sm:py-16">
           <div data-stagger className="text-center">
             <div data-rise className="mb-7">
-              <NavLink to="about" go={goTo} className="inline-flex items-center gap-2 min-h-9 rounded-full border border-zinc-800 bg-zinc-900/80 backdrop-blur pl-1.5 pr-3.5 text-[12px] text-zinc-300 hover:border-zinc-700 hover:text-white transition">
-                <span className="rounded-full bg-win text-zinc-950 px-2 py-0.5 text-[10px] font-mono font-bold">New</span>
+              <NavLink to="changelog" go={goTo} className="inline-flex items-center gap-2 min-h-9 rounded-full border border-zinc-800 bg-zinc-900/80 backdrop-blur pl-1.5 pr-3.5 text-[12px] text-zinc-300 hover:border-zinc-700 hover:text-white transition">
+                <span className="rounded-full bg-win text-zinc-950 px-2 py-0.5 text-[10px] font-mono font-bold">v2</span>
                 {site.formerName} is now {site.name}, all year <ArrowRight size={12} />
               </NavLink>
             </div>
-            <h1 data-rise className="font-[800] tracking-[-0.045em] leading-[0.9] text-[46px] min-[380px]:text-[54px] sm:text-[84px] lg:text-[100px] text-white">
+            <h1 data-rise className="font-[800] tracking-[-0.045em] leading-[0.9] text-[40px] min-[380px]:text-[46px] sm:text-[84px] lg:text-[100px] text-white">
               Win the day.<br />
-              <span className="text-zinc-400">Stack the year.</span>
+              <span className="text-win">Stack the year.</span>
             </h1>
             <p data-rise className="mt-6 text-[18px] sm:text-[22px] font-medium text-zinc-300 max-w-[620px] mx-auto text-balance">
               A habit tracker for all twelve months. Winter arc included.
@@ -303,7 +303,7 @@ export function Landing({ arc }: { arc: Arc }) {
 
       <section id="how" className="max-w-[1040px] mx-auto px-5 sm:px-6 py-12 scroll-mt-[calc(3.5rem+env(safe-area-inset-top))]">
         <div data-stagger>
-          <div data-rise className="inline-flex items-center gap-2 text-[11px] font-mono tracking-widest text-zinc-500"><Zap size={12} /> How it works</div>
+          <div data-rise className="inline-flex items-center gap-2 text-[11px] font-mono tracking-widest text-zinc-500"><Zap size={12} className="text-win" /> How it works</div>
           <h2 data-rise className="mt-2 text-[22px] sm:text-[26px] font-bold tracking-tight text-white">Set it up once. Then it is ten seconds a day.</h2>
           <p data-rise className="mt-2 text-sm text-zinc-500 max-w-[560px]">Yes or no. No partial credit, no streak insurance.</p>
 

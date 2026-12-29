@@ -13,6 +13,31 @@ export const site = {
 /** Newest first. The first entry must match `version` in package.json. */
 export const releases: Release[] = [
   {
+    version: '2.0.0',
+    date: '2026-12-29',
+    title: 'WinnerArc: the whole year',
+    summary: 'WinterArc is now WinnerArc. It tracks all twelve months, and the winter arc is one of three plans inside it.',
+    sections: [
+      { title: 'New', items: [
+        'Three plans in setup: the entire year, a partial run of any length, or the winter arc.',
+        'On a year plan, October 1 to December 31 is also counted as a winter arc, with its own streak and hit rate.',
+        'When a plan ends, the next one starts with one tap and the same habits. January 1 opens the new year.',
+        'A week strip on the today screen, and tabs along the bottom on a phone.',
+        'Stats show your hit rate, a map of the whole run and your past runs.',
+        'A data card shows exactly how much is stored, next to backup, spreadsheet export, import and reset.',
+        'Import a backup to move between phones or browsers.',
+      ] },
+      { title: 'Changed', items: [
+        'The app is called WinnerArc and lives at winnerarc.vercel.app. The old address redirects.',
+        'The winter arc can be started in season only: from August 17, as a warm-up, until December 31.',
+        'A full year of five habits now takes about 1 KB of storage, down from about 30 KB. What you saved before is converted on first load.',
+        'A habit you add mid-plan counts from the day you add it, so earlier days keep their result.',
+        'The first load is much smaller: the 3D hero and the animation library are gone. Nothing is stored until you save a plan.',
+        'The mark and the accent are gold for most of the year and ice blue while the winter arc is running.',
+      ] },
+    ],
+  },
+  {
     version: '1.1.1',
     date: '2026-12-27',
     title: 'Workout plans',

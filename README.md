@@ -83,10 +83,9 @@ cannot read what you log. Forks and local dev load no analytics.
 
 ## Releases
 
-Tagged so far: [v1.0.0 and v1.1.1](https://github.com/ashutosh887/winterarc/releases), both as
-WinterArc. v2.0.0 is the rename to WinnerArc and the move to a whole year; it is on `main` and not
-tagged yet. To ship a release, bump `version` in `package.json` and add an entry to `releases` in
-`src/config.ts`.
+[v2.0.0](https://github.com/ashutosh887/winnerarc/releases) is the rename to WinnerArc and the move
+to a whole year. v1.0.0 and v1.1.1 shipped as WinterArc. To ship a release, bump `version` in
+`package.json` and add an entry to `releases` in `src/config.ts`.
 
 ## Contributing
 

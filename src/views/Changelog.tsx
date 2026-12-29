@@ -1,10 +1,10 @@
 import { ArrowUpRight, History } from 'lucide-react'
-import type { Arc } from '@/hooks/useArc'
 import { Page, PageHeading, Section } from '@/components/app/Surface'
 import { releases, site } from '@/config'
 
-export function Changelog({ arc }: { arc: Arc }) {
-  const { longDate } = arc
+const DATE = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
+
+export function Changelog() {
   const current = import.meta.env.VITE_APP_VERSION
   return (
     <Page>
@@ -22,7 +22,7 @@ export function Changelog({ arc }: { arc: Arc }) {
               <header className="lg:sticky lg:top-[calc(4.5rem+env(safe-area-inset-top))] self-start flex lg:block items-end justify-between gap-4">
                 <div className={`text-[44px] sm:text-[56px] leading-none font-[800] tracking-[-0.02em] ${here ? 'text-white' : 'text-zinc-600'}`}>{r.version}</div>
                 <div className="lg:mt-3 text-right lg:text-left">
-                  <time dateTime={r.date} className="block text-[12px] font-mono text-zinc-500">{longDate(r.date)}, {r.date.slice(0, 4)}</time>
+                  <time dateTime={r.date} className="block text-[12px] font-mono text-zinc-500">{DATE.format(new Date(`${r.date}T00:00:00Z`))}</time>
                   {here ? <span className="mt-1.5 inline-flex items-center gap-1.5 text-[12px] text-zinc-200"><span className="w-2 h-2 rounded-[2px] bg-white" /> Installed here</span> : null}
                 </div>
               </header>

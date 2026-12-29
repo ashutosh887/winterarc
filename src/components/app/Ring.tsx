@@ -14,7 +14,7 @@ export function Ring({ pct, size = 44, stroke = 4, light = false, children }: {
       <svg width={size} height={size} className="-rotate-90">
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke={light ? '#d4d4d8' : '#27272a'} strokeWidth={stroke} />
         <circle
-          cx={size / 2} cy={size / 2} r={r} fill="none" stroke={light ? '#18181b' : '#fafafa'} strokeWidth={stroke} strokeLinecap="round"
+          cx={size / 2} cy={size / 2} r={r} fill="none" stroke={light ? '#18181b' : pct >= 100 ? 'var(--win)' : '#fafafa'} strokeWidth={stroke} strokeLinecap="round"
           strokeDasharray={c} strokeDashoffset={c - (pct / 100) * c}
           className="ring-arc" style={{ '--ring': c } as CSSProperties}
         />

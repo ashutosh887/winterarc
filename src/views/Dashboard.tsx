@@ -6,7 +6,7 @@ import { DataCard } from '@/components/app/DataCard'
 import { HabitIcon } from '@/components/app/HabitIcon'
 import { Ring } from '@/components/app/Ring'
 import { TONE_BAR, dayTone } from '@/lib/tone'
-import { yearNum } from '@/lib/date'
+import { daysBetween, yearNum } from '@/lib/date'
 import type { ArcRecord } from '@/lib/types'
 
 const CARD = 'rounded-2xl border border-zinc-800 bg-zinc-900 p-5 sm:p-6'
@@ -53,10 +53,11 @@ function recordName(r: ArcRecord): string {
 }
 
 export function Dashboard({ arc }: { arc: Arc }) {
-  const { achievements, activeDays, allDates, effectiveHabits, end, goTo, history, isPerfectDay, longDate, mark, quote, quoteCredit, runName, setSettings, settings, share, start, startOnboarding, stats } = arc
+  const { achievements, activeDays, allDates, effectiveHabits, end, goTo, history, isPerfectDay, longDate, mark, quote, quoteCredit, runName, setSettings, settings, share, start, startOnboarding, stats, today } = arc
   const [weeksOpen, setWeeksOpen] = useState(false)
   const weeks: string[][] = []
   for (let i = 0; i < allDates.length; i += 7) weeks.push(allDates.slice(i, i + 7))
+  const thisWeek = today < start ? -1 : today > end ? weeks.length : Math.floor((daysBetween(start, today) - 1) / 7)
   const rows = weeks.map((week, wi) => {
     let checks = 0, owed = 0, perfect = 0, sched = 0
     for (const d of week) {
@@ -120,7 +121,7 @@ export function Dashboard({ arc }: { arc: Arc }) {
             <div className="mt-4 flex-1 flex items-end gap-[2px] min-h-[120px]">
               {rows.map(r => (
                 <div key={r.wi} title={`W${r.wi + 1}: ${r.perfect}/${r.sched} perfect, ${r.pct}%`} className="flex-1 flex flex-col justify-end h-full">
-                  <div className="w-full rounded-sm bg-white" style={{ height: `${Math.max(2, r.pct)}%` }} />
+                  <div className={`w-full rounded-sm ${r.wi === thisWeek ? 'bg-win' : r.wi > thisWeek ? 'bg-zinc-800' : 'bg-white'}`} style={{ height: `${Math.max(2, r.pct)}%` }} />
                 </div>
               ))}
             </div>
@@ -154,24 +155,19 @@ export function Dashboard({ arc }: { arc: Arc }) {
           <h2 className="text-[15px] font-semibold text-white">Challenges</h2>
           <div className="text-xs font-mono text-zinc-500">{achievements.filter(a => a.unlock).length}/{achievements.length} unlocked</div>
         </div>
-        <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-2">
           {achievements.map(a => (
-            <div key={a.id} className={`rounded-2xl border p-4 flex flex-col ${a.unlock ? 'bg-white border-white' : 'bg-zinc-950 border-zinc-800'}`}>
-              <div className="flex items-center gap-3">
-                <Ring pct={a.pct} size={44} stroke={3} light={a.unlock}>
-                  <span className={a.unlock ? 'text-zinc-900' : 'text-zinc-300'}><HabitIcon name={a.icon} size={15} /></span>
-                </Ring>
-                <div className="min-w-0 flex-1">
-                  <div className={`text-sm font-semibold truncate ${a.unlock ? 'text-zinc-900' : 'text-white'}`}>{a.label}</div>
-                  <div className={`text-xs truncate ${a.unlock ? 'text-zinc-600' : 'text-zinc-500'}`}>{a.desc}</div>
-                </div>
+            <div key={a.id} className={`rounded-xl border px-3 py-2.5 flex items-center gap-3 ${a.unlock ? 'bg-white border-white' : 'bg-zinc-950 border-zinc-800'}`}>
+              <Ring pct={a.pct} size={40} stroke={3} light={a.unlock}>
+                <span className={a.unlock ? 'text-zinc-900' : 'text-zinc-300'}><HabitIcon name={a.icon} size={14} /></span>
+              </Ring>
+              <div className="min-w-0 flex-1">
+                <div className={`text-[14px] font-semibold truncate ${a.unlock ? 'text-zinc-900' : 'text-white'}`}>{a.label}</div>
+                <div className={`text-xs truncate ${a.unlock ? 'text-zinc-600' : 'text-zinc-500'}`}>{a.desc}</div>
               </div>
-              <div className={`mt-3 text-[11px] font-mono ${a.unlock ? 'text-zinc-700' : 'text-zinc-500'}`}>{a.unlock ? 'Unlocked' : a.progress}</div>
-              {a.unlock && (
-                <button onClick={() => share('native', a)} className="mt-auto pt-3 self-start inline-flex items-center min-h-11 gap-1.5 text-xs font-medium text-zinc-700 hover:text-zinc-900">
-                  <Share2 size={12} /> Share
-                </button>
-              )}
+              {a.unlock
+                ? <button onClick={() => share('native', a)} aria-label={`Share ${a.label}`} className="shrink-0 w-10 h-10 -mr-1 grid place-items-center rounded-full text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200 transition"><Share2 size={15} /></button>
+                : <span className="shrink-0 text-[11px] font-mono text-zinc-500 tabular-nums">{a.progress}</span>}
             </div>
           ))}
         </div>

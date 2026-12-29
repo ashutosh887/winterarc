@@ -95,7 +95,7 @@ export default function App() {
         {view === 'install' && <Install arc={arc} />}
         {view === 'feedback' && <Feedback />}
         {view === 'workout' && <Workout arc={arc} />}
-        {view === 'changelog' && <Changelog arc={arc} />}
+        {view === 'changelog' && <Changelog />}
         {(view === 'tracker' || view === 'dashboard') && !hasData && <NoPlan arc={arc} />}
         {view === 'tracker' && hasData && <Tracker arc={arc} />}
         {view === 'dashboard' && hasData && <Dashboard arc={arc} />}
