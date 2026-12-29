@@ -691,8 +691,9 @@ export function useArc() {
     return count
   }, [allDates, entries, isActiveDay, today])
 
-  function copyLink() {
-    navigator.clipboard?.writeText(SITE.url).then(() => {
+  /** Copies the home page address, or the address given. It is also a click handler, so anything but a string is ignored. */
+  function copyLink(url?: unknown) {
+    navigator.clipboard?.writeText(typeof url === 'string' ? url : SITE.url).then(() => {
       setCopied(true)
       setTimeout(() => setCopied(false), 1800)
     }).catch(() => {})
