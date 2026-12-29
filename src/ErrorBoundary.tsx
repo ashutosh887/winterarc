@@ -1,6 +1,6 @@
 import { Component, type ReactNode } from 'react'
 
-import { STORAGE_KEYS } from '@/lib/storage'
+import { clearArcStorage } from '@/lib/storage'
 
 const RECOVERY_FLAG = 'wa_recovered_once'
 
@@ -33,9 +33,7 @@ export default class ErrorBoundary extends Component<Props, State> {
   }
 
   clearAndReload = () => {
-    for (const k of STORAGE_KEYS) {
-      try { localStorage.removeItem(k) } catch {}
-    }
+    clearArcStorage()
     try { sessionStorage.removeItem(RECOVERY_FLAG) } catch {}
     window.location.replace('/')
   }
@@ -56,7 +54,7 @@ export default class ErrorBoundary extends Component<Props, State> {
         <div className="w-full max-w-[460px] rounded-2xl border border-zinc-800 bg-zinc-900 p-6">
           <h1 className="text-[22px] font-bold tracking-tight text-white">That did not load</h1>
           <p className="mt-2 text-sm leading-6 text-zinc-500">
-            Your arc is still saved. Reloading fixes this almost every time. Only clear if reloading keeps failing.
+            Your data is still saved. Reloading fixes this almost every time. Only clear if reloading keeps failing.
           </p>
           <pre className="mt-4 max-h-28 overflow-auto rounded-xl border border-zinc-800 bg-zinc-950 p-3 text-[11px] font-mono text-zinc-500 whitespace-pre-wrap break-words">
             {String(this.state.error?.message || this.state.error)}

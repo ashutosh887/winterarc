@@ -1,9 +1,10 @@
 import { useMemo, useState } from 'react'
 import type { BodyweightLog, ISODate, WorkoutDay, WorkoutExercise, WorkoutPlan, WorkoutProgress } from '@/lib/types'
-import { addDays, weekdayOf } from '@/lib/date'
+import { addDays, weekOf } from '@/lib/date'
 import {
   DEFAULT_PLAN_ID, EMPTY_PROGRESS, builtInPlan, WORKOUT_HABIT_ID, clonePlan, isPlanOrNull, isProgress, moveItem, normalizeBodyweight, normalizeProgress, workoutId,
 } from '@/lib/workout'
+import { KEYS } from '@/lib/storage'
 import { track } from '@/clarity'
 import type { Arc } from './useArc'
 import { useLocalStorage } from './useLocalStorage'
@@ -17,16 +18,15 @@ type Notice = { dayId: string; habit: string | null }
  */
 export function useWorkout(arc: Arc) {
   const { effectiveHabits, end, hasData, setEntries, start, today } = arc
-  const [custom, setCustom] = useLocalStorage<WorkoutPlan | null>('wa_workout_plan', null, isPlanOrNull)
-  const [planId, setPlanId] = useLocalStorage<string | null>('wa_workout_plan_id', null, v => v === null || typeof v === 'string')
-  const [stored, setStored] = useLocalStorage<WorkoutProgress>('wa_workout', EMPTY_PROGRESS, isProgress)
+  const [custom, setCustom] = useLocalStorage<WorkoutPlan | null>(KEYS.workoutPlan, null, isPlanOrNull)
+  const [planId, setPlanId] = useLocalStorage<string | null>(KEYS.workoutPlanId, null, v => v === null || typeof v === 'string')
+  const [stored, setStored] = useLocalStorage<WorkoutProgress>(KEYS.workout, EMPTY_PROGRESS, isProgress)
   const progress = useMemo(() => normalizeProgress(stored), [stored])
-  const [storedBody, setStoredBody] = useLocalStorage<BodyweightLog>('wa_bodyweight', {}, isProgress)
+  const [storedBody, setStoredBody] = useLocalStorage<BodyweightLog>(KEYS.bodyweight, {}, isProgress)
   const bodyweight = useMemo(() => normalizeBodyweight(storedBody), [storedBody])
   /** Monday to Sunday of the week today falls in. */
   const weekDates = useMemo<ISODate[]>(() => {
-    const monday = addDays(today, -((weekdayOf(today) + 6) % 7))
-    return Array.from({ length: 7 }, (_, i) => addDays(monday, i))
+    return weekOf(today)
   }, [today])
   const [pickedId, setPickedId] = useState<string | null>(null)
   const [notice, setNotice] = useState<Notice | null>(null)

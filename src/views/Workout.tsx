@@ -113,7 +113,7 @@ function StartStep({ w }: { w: WorkoutState }) {
           )
         })}
       </div>
-      <div className="sticky bottom-0 z-10 -mx-5 sm:mx-0 mt-4 px-5 sm:px-0 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-zinc-950/95 backdrop-blur border-t border-zinc-800 sm:border-0 sm:bg-transparent sm:backdrop-blur-none flex flex-col sm:flex-row sm:items-center gap-x-4 gap-y-2">
+      <div className="sticky bottom-[var(--tabbar)] z-10 -mx-5 sm:mx-0 mt-4 px-5 sm:px-0 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] bg-zinc-950/95 backdrop-blur border-t border-zinc-800 sm:border-0 sm:bg-transparent sm:backdrop-blur-none flex flex-col sm:flex-row sm:items-center gap-x-4 gap-y-2">
         <button onClick={() => w.startPlan(chosen.id)} className={buttonClass('primary', 'lg', 'w-full sm:w-auto')}>
           Start {chosen.plan.name} <ArrowRight size={15} />
         </button>
@@ -280,14 +280,14 @@ function SessionTab({ arc, w, openPlan }: { arc: Arc; w: WorkoutState; openPlan:
             {noticeHere ? (
               <div role="status" aria-live="polite" className={`${INSET} mt-3 p-3 flex flex-wrap items-center justify-between gap-3`}>
                 <span className="text-[13px] leading-5 text-zinc-200">
-                  Day {dayNumber} done.{noticeHere.habit ? ` ${noticeHere.habit} is ticked in your arc for today.` : ''}
+                  Day {dayNumber} done.{noticeHere.habit ? ` ${noticeHere.habit} is ticked for today.` : ''}
                 </span>
                 {nextDay ? <button onClick={() => w.pickDay(nextDay.id)} className={buttonClass('ghost', 'sm', 'w-full sm:w-auto')}>See Day {nextNumber} <ArrowRight size={14} /></button> : null}
               </div>
             ) : null}
           </div>
 
-          <div className="sticky bottom-0 z-10 mt-4 rounded-b-2xl border-t border-zinc-800 bg-zinc-900/95 backdrop-blur px-4 sm:px-6 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center gap-3">
+          <div className="sticky bottom-[var(--tabbar)] z-10 mt-4 rounded-b-2xl border-t border-zinc-800 bg-zinc-900/95 backdrop-blur px-4 sm:px-6 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] flex items-center gap-3">
             {doneOn ? (
               <>
                 <span className="inline-flex items-center gap-2 text-[13px] text-zinc-300"><Check size={14} /> Done {longDate(doneOn)}</span>
@@ -306,7 +306,7 @@ function SessionTab({ arc, w, openPlan }: { arc: Arc; w: WorkoutState; openPlan:
 
         <aside className="space-y-3 sm:space-y-4">
           <div className={`${CARD} p-4 sm:p-5`}>
-            <Eyebrow icon={Link2}>Your arc</Eyebrow>
+            <Eyebrow icon={Link2}>Your habits</Eyebrow>
             {linkedHabit ? (
               <p className="mt-2 text-[13px] leading-6 text-zinc-400">
                 Finishing a session ticks <span className="text-zinc-200">{linkedHabit.name}</span> for today, so it counts toward your streak and perfect days. Reopening a session leaves that check in place.
@@ -314,16 +314,16 @@ function SessionTab({ arc, w, openPlan }: { arc: Arc; w: WorkoutState; openPlan:
             ) : hasData ? (
               <>
                 <p className="mt-2 text-[13px] leading-6 text-zinc-400">
-                  Sessions are logged here only. Add the Gym / Train habit to an arc that covers today and a finished session will tick it.
+                  Sessions are logged here only. Add the Gym / Train habit to a plan that covers today and a finished session will tick it.
                 </p>
-                <button onClick={startOnboarding} className={buttonClass('ghost', 'sm', 'mt-3')}><Pencil size={13} /> Edit arc</button>
+                <button onClick={() => startOnboarding()} className={buttonClass('ghost', 'sm', 'mt-3')}><Pencil size={13} /> Edit plan</button>
               </>
             ) : (
               <>
                 <p className="mt-2 text-[13px] leading-6 text-zinc-400">
-                  The rotation works on its own. Set up an arc with the Gym / Train habit and every finished session will tick it.
+                  The rotation works on its own. Set up a plan with the Gym / Train habit and every finished session will tick it.
                 </p>
-                <button onClick={startOnboarding} className={buttonClass('ghost', 'sm', 'mt-3')}>Set up your arc <ArrowRight size={14} /></button>
+                <button onClick={() => startOnboarding()} className={buttonClass('ghost', 'sm', 'mt-3')}>Set up your plan <ArrowRight size={14} /></button>
               </>
             )}
           </div>
@@ -571,7 +571,7 @@ function PlanTab({ w }: { w: WorkoutState }) {
         <div className={`${CARD} mt-3 sm:mt-4 p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3`}>
           <div className="min-w-0 flex-1 basis-[240px]">
             <div className="text-[15px] font-semibold text-white">Reset workout progress</div>
-            <p className="mt-0.5 text-[13px] leading-5 text-zinc-500">Clears the current cycle, every logged session and the bodyweight log. Your plan and your arc checks stay.</p>
+            <p className="mt-0.5 text-[13px] leading-5 text-zinc-500">Clears the current cycle, every logged session and the bodyweight log. Your plan and your habit checks stay.</p>
           </div>
           <button
             disabled={!hasProgress && !w.hasBodyweight}

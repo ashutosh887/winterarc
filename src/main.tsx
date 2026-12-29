@@ -4,6 +4,7 @@ import './index.css'
 import App from './App'
 import ErrorBoundary from './ErrorBoundary'
 import { initClarity } from './clarity'
+import { migrateStorage } from './lib/storage'
 
 if ('serviceWorker' in navigator) {
   const hadController = !!navigator.serviceWorker.controller
@@ -16,6 +17,7 @@ if ('serviceWorker' in navigator) {
   })
 }
 
+migrateStorage()
 initClarity()
 
 createRoot(document.getElementById('root')!).render(

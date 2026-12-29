@@ -1,6 +1,7 @@
 import type { CSSProperties } from 'react'
 import { site } from '@/config'
 import { Logo } from '@/components/app/Ring'
+import { NavLink } from '@/components/app/NavLink'
 import type { Arc } from '@/hooks/useArc'
 import type { View } from '@/lib/types'
 import { daysBetween } from '@/lib/date'
@@ -8,25 +9,22 @@ import { daysBetween } from '@/lib/date'
 const LINK = 'inline-flex items-center min-h-10 text-[14px] text-zinc-400 hover:text-white transition'
 
 /**
- * One square for every day of the run, filled up to today. It is the grid the
- * app is about, at the size of a footer: your arc when you have one, the
- * October to December winter arc when you do not.
+ * The run at the size of a footer: one square a day for a short run, a bar for
+ * a long one. It shows the plan setup would start when there is none yet.
  */
-function SeasonStrip({ arc }: { arc: Arc }) {
-  const { end, goTo, hasData, isWarmUp, longDate, start, startOnboarding, today, winterArc } = arc
-  const from = hasData ? start : winterArc.start
-  const to = hasData ? end : winterArc.end
-  const total = Math.max(1, daysBetween(from, to))
-  const day = today < from ? 0 : today > to ? total : daysBetween(from, today)
-  const name = hasData ? (isWarmUp ? 'Your warm-up' : 'Your arc') : 'Winter arc'
-  const label = day === 0 ? `${name} starts ${longDate(from)}` : day >= total && today > to ? `${name} is done` : `${name}, day ${day} of ${total}`
-  const left = day === 0 ? `${daysBetween(today, from) - 1} days to go` : today > to ? `${total} days` : `${total - day} left`
+function RunStrip({ arc }: { arc: Arc }) {
+  const { end, goTo, hasData, longDate, runName, start, startOnboarding, today } = arc
+  const total = Math.max(1, daysBetween(start, end))
+  const day = today < start ? 0 : today > end ? total : daysBetween(start, today)
+  const name = runName
+  const label = day === 0 ? `${name} starts ${longDate(start)}` : today > end ? `${name} is done` : `${name}, day ${day} of ${total}`
+  const left = day === 0 ? `${daysBetween(today, start) - 1} days to go` : today > end ? `${total} days` : `${total - day} left`
   const squares = total <= 124
 
   return (
     <button
-      onClick={hasData ? () => goTo('tracker') : startOnboarding}
-      aria-label={`${label}. ${hasData ? 'Open the tracker' : 'Set up your arc'}`}
+      onClick={hasData ? () => goTo('tracker') : () => startOnboarding()}
+      aria-label={`${label}. ${hasData ? 'Open today' : 'Set up your plan'}`}
       className="group block w-full text-left"
     >
       <span className="flex items-baseline justify-between gap-4">
@@ -40,7 +38,7 @@ function SeasonStrip({ arc }: { arc: Arc }) {
           className="mt-3 grid gap-[3px] grid-cols-[repeat(var(--half),minmax(0,1fr))] lg:grid-cols-[repeat(var(--all),minmax(0,1fr))]"
         >
           {Array.from({ length: total }, (_, i) => (
-            <span key={i} className={`aspect-square rounded-[2px] ${i + 1 < day ? 'bg-zinc-300' : i + 1 === day ? 'bg-white ring-2 ring-white/25' : 'bg-zinc-800/80'}`} />
+            <span key={i} className={`aspect-square rounded-[2px] ${i + 1 < day ? 'bg-zinc-300' : i + 1 === day ? 'bg-win' : 'bg-zinc-800/80'}`} />
           ))}
         </span>
       ) : (
@@ -55,27 +53,27 @@ function SeasonStrip({ arc }: { arc: Arc }) {
 export function AppFooter({ arc }: { arc: Arc }) {
   const { goTo, hasData } = arc
   const version = import.meta.env.VITE_APP_VERSION
-  const go = (label: string, to: View) => <button key={label} onClick={() => goTo(to)} className={LINK}>{label}</button>
+  const go = (label: string, to: View) => <NavLink key={label} to={to} go={goTo} className={LINK}>{label}</NavLink>
   const out = (label: string, href: string) => <a key={label} href={href} target="_blank" rel="noreferrer" className={LINK}>{label}</a>
   const columns = [
-    { title: 'Track', links: [...(hasData ? [go('Tracker', 'tracker'), go('Dashboard', 'dashboard')] : []), go('Workout', 'workout'), go('Templates', 'templates')] },
+    { title: 'Track', links: [...(hasData ? [go('Today', 'tracker'), go('Stats', 'dashboard')] : []), go('Workout', 'workout'), go('Templates', 'templates')] },
     { title: 'Learn', links: [go('What is a winter arc', 'about'), go('Resources', 'resources'), go('Install as an app', 'install'), go('Changelog', 'changelog')] },
-    { title: 'Project', links: [out('GitHub', site.support.github), out('Contribute', site.support.github + '/blob/main/CONTRIBUTING.md'), go('Feedback', 'feedback'), out('X', 'https://x.com/ashutosh887_')] },
+    { title: 'Project', links: [out('GitHub', site.support.github), out('Contribute', site.support.github + '/blob/main/CONTRIBUTING.md'), go('Feedback', 'feedback'), out('X', `https://x.com/${site.author.handle}`)] },
   ]
   return (
-    <footer className="mt-20 border-t border-zinc-800 bg-zinc-950" style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}>
+    <footer className="mt-20 border-t border-zinc-800 bg-zinc-950" style={{ paddingBottom: 'calc(env(safe-area-inset-bottom) + var(--tabbar))' }}>
       <div className="max-w-[1040px] mx-auto px-5 sm:px-6">
         <div className="py-8 border-b border-zinc-800/70">
-          <SeasonStrip arc={arc} />
+          <RunStrip arc={arc} />
         </div>
 
         <div className="py-10 grid gap-x-8 gap-y-10 grid-cols-2 md:grid-cols-[1.5fr_1fr_1fr_1fr]">
           <div className="col-span-2 md:col-span-1">
-            <button onClick={() => goTo('landing')} className="flex items-center min-h-11 gap-2.5">
+            <NavLink to="landing" go={goTo} className="flex items-center min-h-11 gap-2.5">
               <Logo size={24} />
-              <span className="font-semibold tracking-[0.16em] text-[13px] text-white">WINTERARC</span>
-            </button>
-            <p className="mt-2 text-[14px] leading-6 text-zinc-500 max-w-[260px]">Set your dates and keep the grid honest. Everything you log stays in this browser.</p>
+              <span className="font-semibold tracking-[0.16em] text-[13px] text-white">{site.name.toUpperCase()}</span>
+            </NavLink>
+            <p className="mt-2 text-[14px] leading-6 text-zinc-500 max-w-[260px]">A habit tracker for the whole year. Free, no account, and everything you log stays in this browser.</p>
           </div>
           {columns.map(c => (
             <nav key={c.title} aria-label={c.title}>
@@ -86,12 +84,12 @@ export function AppFooter({ arc }: { arc: Arc }) {
         </div>
 
         <div className="py-5 border-t border-zinc-800/70 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-[12px] text-zinc-500">
-          <button onClick={() => goTo('changelog')} className="inline-flex items-center gap-2 min-h-9 rounded-full border border-zinc-800 bg-zinc-900 pl-1.5 pr-3 text-zinc-300 hover:border-zinc-700 hover:text-white transition">
+          <NavLink to="changelog" go={goTo} className="inline-flex items-center gap-2 min-h-9 rounded-full border border-zinc-800 bg-zinc-900 pl-1.5 pr-3 text-zinc-300 hover:border-zinc-700 hover:text-white transition">
             <span className="rounded-full bg-zinc-800 px-2 py-0.5 font-mono text-[11px] text-zinc-200 tabular-nums">v{version}</span>
             Changelog
-          </button>
+          </NavLink>
           <span>
-            Made by <a href={site.author.url} target="_blank" rel="noreferrer" className="text-zinc-300 hover:text-white transition">{site.author.name}</a>. MIT licensed, {new Date().getFullYear()}.
+            Made by <a href={site.author.url} target="_blank" rel="noreferrer" className="text-zinc-300 hover:text-white transition">{site.author.name}</a>. Free and MIT licensed, {new Date().getFullYear()}.
           </span>
         </div>
       </div>

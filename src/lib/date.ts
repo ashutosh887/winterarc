@@ -1,4 +1,4 @@
-import type { ArcRange, ISODate } from './types'
+import type { ArcMode, ArcRange, ISODate, NextArc, Plan, Settings } from './types'
 
 export const ALL_WEEKDAYS = [0, 1, 2, 3, 4, 5, 6]
 
@@ -41,15 +41,49 @@ export function isValidYMD(s: string): boolean {
   return /^\d{4}-\d{2}-\d{2}$/.test(s) && !Number.isNaN(parseYMD(s).getTime())
 }
 
-export function getDefaultArc(today: ISODate = todayYMD()): ArcRange {
-  const d = parseYMD(today)
-  const y = d.getMonth() === 11 && d.getDate() === 31 ? d.getFullYear() + 1 : d.getFullYear()
-  return { start: `${y}-10-01`, end: `${y}-12-31` }
+export function yearNum(d: ISODate): number {
+  return Number(d.slice(0, 4))
+}
+
+/** Monday to Sunday of the week `d` falls in. */
+export function weekOf(d: ISODate): ISODate[] {
+  const monday = addDays(d, -((weekdayOf(d) + 6) % 7))
+  return Array.from({ length: 7 }, (_, i) => addDays(monday, i))
 }
 
 export const MAX_WARMUP_DAYS = 45
 
-export const MAX_WAIT_DAYS = 120
+/** A year plan is not offered for the current year once fewer days than this are left in it. */
+export const MIN_YEAR_DAYS = 21
+
+export function yearRange(year: number): ArcRange {
+  return { start: `${year}-01-01`, end: `${year}-12-31` }
+}
+
+/** The winter arc is always October 1 to December 31. */
+export function winterOf(year: number): ArcRange {
+  return { start: `${year}-10-01`, end: `${year}-12-31` }
+}
+
+/**
+ * Where the calendar is relative to the winter arc. It is `closed` from January
+ * until the warm-up window opens in mid August, and that is the only stretch in
+ * which setup will not start one.
+ */
+export type Season = 'closed' | 'warmup' | 'live'
+
+export function seasonOn(today: ISODate = todayYMD()): Season {
+  const winter = winterOf(yearNum(today))
+  if (today >= winter.start) return 'live'
+  return today >= addDays(winter.start, -MAX_WARMUP_DAYS) ? 'warmup' : 'closed'
+}
+
+/** The next day winter arc mode can be started, for the off-season notice. */
+export function seasonOpens(today: ISODate = todayYMD()): ISODate {
+  const year = yearNum(today)
+  const open = addDays(winterOf(year).start, -MAX_WARMUP_DAYS)
+  return today <= open ? open : addDays(winterOf(year + 1).start, -MAX_WARMUP_DAYS)
+}
 
 export function warmUpBefore(target: ISODate, today: ISODate = todayYMD()): ArcRange | null {
   if (target <= today) return null
@@ -58,33 +92,65 @@ export function warmUpBefore(target: ISODate, today: ISODate = todayYMD()): ArcR
   return { start: today, end: addDays(target, -1) }
 }
 
-export function isMidArc(today: ISODate = todayYMD()): boolean {
-  const winter = getDefaultArc(today)
-  return today > winter.start && today <= winter.end
+/** One thing setup can start: the dates, what to call it, and what it leads into. */
+export interface PlanChoice {
+  id: string
+  plan: Plan
+  label: string
+  range: ArcRange
+  mode: ArcMode
+  next?: NextArc
 }
 
-export function getRecommendedArc(today: ISODate = todayYMD()): ArcRange {
-  const winter = getDefaultArc(today)
-  const warm = warmUpBefore(winter.start, today)
-  if (warm) return warm
-  if (isMidArc(today)) return { start: today, end: winter.end }
-  if (daysBetween(today, winter.start) - 1 > MAX_WAIT_DAYS) return { start: today, end: addDays(today, 89) }
-  return winter
+export function yearChoices(today: ISODate = todayYMD()): PlanChoice[] {
+  const year = yearNum(today)
+  const out: PlanChoice[] = []
+  if (daysBetween(today, `${year}-12-31`) >= MIN_YEAR_DAYS) {
+    out.push({ id: `year-${year}`, plan: 'year', label: String(year), range: { start: today, end: `${year}-12-31` }, mode: 'arc' })
+  }
+  out.push({ id: `year-${year + 1}`, plan: 'year', label: String(year + 1), range: yearRange(year + 1), mode: 'arc' })
+  return out
 }
 
-export const DEFAULT_START = getDefaultArc().start
-export const DEFAULT_END = getDefaultArc().end
+export function partialChoices(today: ISODate = todayYMD()): PlanChoice[] {
+  return [30, 60, 90].map(n => ({
+    id: `days-${n}`, plan: 'partial' as const, label: `${n} days`, range: { start: today, end: addDays(today, n - 1) }, mode: 'arc' as const,
+  }))
+}
 
-export function arcPresets(today: ISODate = todayYMD()): { label: string; range: ArcRange }[] {
-  const winter = getDefaultArc(today)
-  const warm = warmUpBefore(winter.start, today)
-  return [
-    ...(warm ? [{ label: 'Warm-up', range: warm }] : []),
-    ...(isMidArc(today) ? [{ label: 'Rest of the arc', range: { start: today, end: winter.end } }] : []),
-    { label: 'Winter arc', range: winter },
-    { label: 'Start today', range: { start: today, end: addDays(today, 89) } },
-    { label: 'Start tomorrow', range: { start: addDays(today, 1), end: addDays(today, 90) } },
-    { label: '30 days', range: { start: addDays(today, 1), end: addDays(today, 30) } },
-    { label: '60 days', range: { start: addDays(today, 1), end: addDays(today, 60) } },
-  ]
+/** Null while the season is closed. Before October it is a warm-up that rolls into the arc. */
+export function winterChoice(today: ISODate = todayYMD()): PlanChoice | null {
+  const season = seasonOn(today)
+  if (season === 'closed') return null
+  const winter = winterOf(yearNum(today))
+  if (season === 'warmup') {
+    return { id: 'winter', plan: 'winter', label: 'Winter arc', range: { start: today, end: addDays(winter.start, -1) }, mode: 'warmup', next: { ...winter, plan: 'winter' } }
+  }
+  return { id: 'winter', plan: 'winter', label: 'Winter arc', range: { start: today, end: winter.end }, mode: 'arc' }
+}
+
+/** What setup opens on: this year, or next year once this one is nearly over. */
+export function recommendedChoice(today: ISODate = todayYMD()): PlanChoice {
+  return yearChoices(today)[0]
+}
+
+/** Arcs saved before plans existed carry none, so the dates decide. */
+export function planOf(settings: Pick<Settings, 'plan' | 'start' | 'end'> | null | undefined): Plan {
+  if (!settings) return 'year'
+  if (settings.plan === 'year' || settings.plan === 'partial' || settings.plan === 'winter') return settings.plan
+  const winter = winterOf(yearNum(settings.end))
+  return settings.end === winter.end && settings.start >= addDays(winter.start, -MAX_WARMUP_DAYS) ? 'winter' : 'partial'
+}
+
+/**
+ * What a finished run rolls into with one tap. A partial run repeats its own
+ * length from today. Everything else continues as a year plan, which on
+ * January 1 is the whole new year.
+ */
+export function nextAfter(ended: { plan: Plan; days: number }, today: ISODate = todayYMD()): PlanChoice {
+  if (ended.plan === 'partial') {
+    const n = Math.max(1, Math.min(ended.days, 366))
+    return { id: `days-${n}`, plan: 'partial', label: `${n} days`, range: { start: today, end: addDays(today, n - 1) }, mode: 'arc' }
+  }
+  return recommendedChoice(today)
 }

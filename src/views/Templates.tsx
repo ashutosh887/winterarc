@@ -6,10 +6,10 @@ import { CARD, IconChip, Page, PageHeading, Section, buttonClass } from '@/compo
 import { templates } from '@/config'
 
 export function Templates({ arc }: { arc: Arc }) {
-  const { applyTemplate, goTo } = arc
+  const { goTo, startOnboarding } = arc
   return (
     <Page>
-      <PageHeading icon={BookOpen} eyebrow="Templates" title="Start from a template" subtitle="Pick one, then edit it in setup." />
+      <PageHeading icon={BookOpen} eyebrow="Templates" title="Start from a template" subtitle="Five sets of habits that work in any month. Pick one, then edit it in setup." />
       <Section>
         <div data-stagger className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {templates.map(t => (
@@ -31,7 +31,7 @@ export function Templates({ arc }: { arc: Arc }) {
                   )
                 })}
               </div>
-              <button onClick={() => applyTemplate(t.id)} className={buttonClass('primary', 'lg', 'mt-5')}>
+              <button onClick={() => startOnboarding({ template: t.id })} className={buttonClass('primary', 'lg', 'mt-5')}>
                 Use template <ArrowRight size={14} />
               </button>
             </div>
@@ -43,7 +43,7 @@ export function Templates({ arc }: { arc: Arc }) {
           <IconChip icon={Dumbbell} active />
           <span className="min-w-0 flex-1 basis-[240px]">
             <span className="block text-[15px] font-semibold text-white">Training too? Pick a workout plan</span>
-            <span className="mt-1 block text-[14px] leading-6 text-zinc-400">An upper and lower split, push pull legs, or a 7-day rotation. Each session is a checklist, and finishing one ticks Gym / Train in your arc.</span>
+            <span className="mt-1 block text-[14px] leading-6 text-zinc-400">An upper and lower split, push pull legs, or a 7-day rotation. Each session is a checklist, and finishing one ticks Gym / Train for today.</span>
           </span>
           <span className={buttonClass('secondary', 'sm')}>See the plans <ArrowRight size={14} /></span>
         </button>

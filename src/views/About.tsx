@@ -1,17 +1,23 @@
-import { ArrowRight, Snowflake } from 'lucide-react'
+import { ArrowRight, Lock, Snowflake } from 'lucide-react'
 import type { Arc } from '@/hooks/useArc'
 import { Card, CardText, CardTitle, Page, PageHeading, Section, buttonClass } from '@/components/app/Surface'
+import { NavLink } from '@/components/app/NavLink'
+import { daysBetween } from '@/lib/date'
 import { site } from '@/config'
 
 export function About({ arc }: { arc: Arc }) {
-  const { goTo, longDate, setupWarmUp, startOnboarding, today, winterArc } = arc
-  const midArc = today > winterArc.start && today <= winterArc.end
+  const { goTo, hasData, longDate, plan, season, startOnboarding, today, winter, winterArc, winterOpens } = arc
 
-  const warmUpLine = setupWarmUp
-    ? `The arc is close, so setup offers a run from today to ${longDate(setupWarmUp.end)}, the day before it begins.`
-    : midArc
-      ? 'The arc is already running, so setup starts you today rather than on weeks of red days you never had a chance to log.'
-      : 'The arc is too far off for a warm-up to bridge, so setup starts you today for 90 days. The winter arc is one tap away as a preset.'
+  const status = season === 'live'
+    ? { tag: 'Running now', line: `Day ${daysBetween(winterArc.start, today)} of ${daysBetween(winterArc.start, winterArc.end)}. It ends ${longDate(winterArc.end)}.` }
+    : season === 'warmup'
+      ? { tag: 'Warm-up is open', line: `The arc starts ${longDate(winterArc.start)}. Start a warm-up today and the tracker rolls you into it with the same habits.` }
+      : { tag: 'Out of season', line: `Winter arc mode opens ${longDate(winterOpens)}, 45 days before October 1. Until then, a year plan already has it inside.` }
+  const mine = winter
+    ? `You are in it. Your plan counts ${winter.stats.perfect} perfect ${winter.stats.perfect === 1 ? 'day' : 'days'} in this winter arc so far.`
+    : hasData && plan === 'year'
+      ? 'Your year plan includes it. When October 1 arrives the tracker starts counting it on its own.'
+      : null
 
   const sections = [
     {
@@ -25,9 +31,9 @@ export function About({ arc }: { arc: Arc }) {
       body: 'An open ended habit has no finish line, so there is never a day you can point at. A fixed window gives you a start, an end, and a grid that fills in between. You either did it or you did not, and the grid remembers either way.',
     },
     {
-      id: 'dates',
-      title: 'Why the dates are yours',
-      body: 'October 1 to December 31 is what people mean by a winter arc, so that is the shape of it. It is a default, not a rule. Set any start and end date in setup and the grid, the streaks and the badges all follow your dates.',
+      id: 'season',
+      title: 'Why it only opens in season',
+      body: `October 1 to December 31 is what people mean by a winter arc, so those are the dates and they do not move. ${site.name} lets you start one from mid August, as a warm-up, until the end of December. Outside that window the same habits run on a year plan or on dates of your own.`,
     },
     {
       id: 'insurance',
@@ -35,10 +41,10 @@ export function About({ arc }: { arc: Arc }) {
       body: 'Most trackers let you freeze a streak or repair a day. That turns the number into a score you protect rather than a record of what happened. Here a missed day stays red. You can backfill a day you forgot to log, because that is a record-keeping gap rather than a missed habit, and future days stay locked so nobody can pre-tick their way to a streak.',
     },
     {
-      id: 'wait',
-      title: 'You do not have to wait for the season',
-      body: `Deciding to start is the easy part. It wears off. Setup never hands you a date you have to sit and wait for. ${warmUpLine} You use that run to find out which habits you actually hold and which ones you picked because they sounded good.`,
-      extra: 'When a warm-up ends, the tracker offers to roll you into the arc with the same habits and an empty grid. Set your own dates before warming up and those are the dates it hands back. Warm-up days are not deleted and not merged in. They stay in this browser and in both exports. They just stop counting toward the arc, so a rough first week of learning the tool does not sit in your record as a failed arc.',
+      id: 'year',
+      title: 'How it fits inside a year',
+      body: `${site.name} tracks all twelve months. If you are on a year plan, nothing changes on October 1 except that the app starts a second tally: the same checks, counted from October 1, with their own streak and hit rate. Your year streak carries straight through.`,
+      extra: 'If you only want the winter arc, pick it in setup while it is in season. Start before October and you get a warm-up first. Warm-up days are kept in your data and in every export, but they do not count toward the arc, so a rough first week of learning the tool does not sit in your record as a failed arc.',
     },
   ]
 
@@ -53,20 +59,21 @@ export function About({ arc }: { arc: Arc }) {
     <Page>
       <PageHeading
         icon={Snowflake}
-        eyebrow="The idea"
+        eyebrow="Winter arc"
         title="What a winter arc actually is"
-        subtitle="The stretch of the year most people write off. School is grinding, work is grinding, the weather is bad, and the plan quietly becomes January. The idea is to use that window instead of waiting it out."
+        subtitle="October 1 to December 31. The stretch of the year most people write off: work is grinding, the weather is bad, and the plan quietly becomes January. The idea is to use that window instead of waiting it out."
       />
 
       <Section>
-        <Card className="grid sm:grid-cols-2 gap-x-8 gap-y-3 items-start">
-          <div>
-            <CardTitle className="text-[11px] font-mono tracking-widest text-zinc-500 font-normal">The tagline</CardTitle>
-            <p className="mt-2 text-[20px] sm:text-[24px] leading-tight font-semibold text-white">"{site.tagline}"</p>
+        <Card className="grid sm:grid-cols-[auto_1fr] gap-x-5 gap-y-3 items-center">
+          <span className="w-11 h-11 rounded-full border border-zinc-700 bg-zinc-800 grid place-items-center text-win">{season === 'closed' ? <Lock size={18} /> : <Snowflake size={18} />}</span>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <CardTitle>This season</CardTitle>
+              <span className="rounded-full border border-zinc-700 px-2 py-0.5 text-[10px] font-mono text-zinc-300">{status.tag}</span>
+            </div>
+            <p className="mt-1 text-[14px] leading-6 text-zinc-400">{status.line}{mine ? ` ${mine}` : ''}</p>
           </div>
-          <p className="text-[14px] leading-6 text-zinc-400">
-            Work at your hardest and stay focused during the stretch when the people around you have eased off. To lock in is to commit completely and shut out distractions. To coast is to keep moving on leftover momentum. The end of the year is when most people coast, and that is what makes it the cheapest time to get ahead.
-          </p>
         </Card>
       </Section>
 
@@ -103,13 +110,11 @@ export function About({ arc }: { arc: Arc }) {
         </Card>
       </Section>
 
-      <Section className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:max-w-[420px]">
-        <button onClick={startOnboarding} className={buttonClass('primary', 'lg')}>
-          Start your arc <ArrowRight size={14} />
-        </button>
-        <button onClick={() => goTo('templates')} className={buttonClass('ghost', 'lg')}>
-          See templates
-        </button>
+      <Section className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:max-w-[440px]">
+        {hasData
+          ? <button onClick={() => goTo('tracker')} className={buttonClass('primary', 'lg')}>Open today <ArrowRight size={14} /></button>
+          : <button onClick={() => startOnboarding()} className={buttonClass('primary', 'lg')}>{season === 'closed' ? 'Start a year plan' : 'Start your winter arc'} <ArrowRight size={14} /></button>}
+        <NavLink to="templates" go={goTo} className={buttonClass('ghost', 'lg')}>See templates</NavLink>
       </Section>
     </Page>
   )

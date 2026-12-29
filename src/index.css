@@ -5,6 +5,8 @@
 
 @theme {
   --font-mono: ui-monospace, SFMono-Regular, monospace;
+  /* The one colour in the app. Gold most of the year, ice while the winter arc is live. */
+  --color-win: var(--win);
 }
 
 @theme inline {
@@ -57,7 +59,13 @@
   --border: oklch(0.274 0 0);
   --input: oklch(0.274 0 0);
   --ring: oklch(0.556 0 0);
+  --win: #fbbf24;
+  /* Room the phone tab bar takes at the bottom. Zero when it is not shown. */
+  --tabbar: 0px;
 }
+:root[data-season="winter"] { --win: #7dd3fc; }
+:root[data-tabbar] { --tabbar: calc(3.75rem + env(safe-area-inset-bottom)); }
+@media (min-width: 1024px) { :root[data-tabbar] { --tabbar: 0px; } }
 
 * { scrollbar-width: thin; scrollbar-color: #27272a transparent; }
 button, a, [role="button"], label { cursor: pointer; }
@@ -126,3 +134,11 @@ html { -webkit-tap-highlight-color: transparent; }
     scroll-behavior: auto !important;
   }
 }
+
+/* The no-script copy of the page (see vite.config.ts). Readable on its own, gone the moment scripts run. */
+.js #static { display: none; }
+#static { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem; color: #a1a1aa; line-height: 1.6; }
+#static h1, #static h2, #static h3 { color: #fafafa; font-weight: 700; margin: 1.5rem 0 0.5rem; }
+#static h1 { font-size: 1.75rem; }
+#static a { color: #fafafa; text-decoration: underline; }
+#static ul { list-style: disc; padding-left: 1.25rem; }

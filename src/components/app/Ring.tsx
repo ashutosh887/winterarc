@@ -29,7 +29,7 @@ export function Logo({ size = 32 }: { size?: number }) {
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden>
       <circle cx="32" cy="32" r="31" fill="#18181b" stroke="#3f3f46" strokeWidth="2" />
       <path d="M11 45 L26 19 L34 33 L39 25 L53 45 Z" fill="#fafafa" />
-      <path d="M22.2 27.5 L29.8 27.5 L26 21 Z" fill="#18181b" />
+      <path d="M21.4 27 L30.6 27 L26 19 Z" className="fill-win" />
     </svg>
   )
 }

@@ -57,7 +57,7 @@ export function Install({ arc }: { arc: Arc }) {
               icon={Smartphone}
               eyebrow="Install"
               title="Put it on your home screen"
-              subtitle="WinterArc installs like a native app. No browser chrome, works offline, and your data stays exactly where it already is."
+              subtitle={`${site.name} installs like a native app. No browser chrome, works offline, and your data stays exactly where it already is.`}
             />
 
             <Section className="flex flex-wrap items-center gap-2 rounded-2xl border border-zinc-800 bg-zinc-900 p-3">
@@ -71,8 +71,8 @@ export function Install({ arc }: { arc: Arc }) {
               <Card>
               {installed ? (
                 <>
-                  <CardTitle className="flex items-center gap-2"><Check size={15} /> WinterArc is installed</CardTitle>
-                  <CardText>Open it from your home screen or app list. Your arc is already in there.</CardText>
+                  <CardTitle className="flex items-center gap-2"><Check size={15} /> {site.name} is installed</CardTitle>
+                  <CardText>Open it from your home screen or app list. Your plan is already in there.</CardText>
                 </>
               ) : (
                 <>
@@ -124,9 +124,9 @@ export function Install({ arc }: { arc: Arc }) {
               <CardTitle>What you should know on iOS</CardTitle>
               <ul className="mt-3 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-[14px] leading-6 text-zinc-400 list-disc pl-5 marker:text-zinc-600">
                 <li>Apple only lets Safari add a web app to the home screen, so that step cannot be skipped.</li>
-                <li>The installed copy keeps its own storage. If you set up your arc in Safari first, it carries over. If you set it up somewhere else, it does not.</li>
-                <li>Storage is capped lower than a native app. A whole arc is a few kilobytes, so you will not hit it.</li>
-                <li>Reminders need iOS 16.4 or later, and on an iPhone they only work once WinterArc is on your home screen. Set them on the tracker.</li>
+                <li>The installed copy keeps its own storage. If you set up your plan in Safari first, it carries over. If you set it up somewhere else, it does not.</li>
+                <li>Storage is capped lower than a native app. A whole year is about one kilobyte, so you will not hit it.</li>
+                <li>Reminders need iOS 16.4 or later, and on an iPhone they only work once {site.name} is on your home screen. Set them on the Today page.</li>
               </ul>
               </Card>
             </Section>

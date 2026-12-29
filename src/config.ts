@@ -1,12 +1,13 @@
+import { SITE } from './lib/site'
 import type { Challenge, Quote, Release, ResourceGroup, Template } from './lib/types'
 
 export const site = {
-  name: 'WinterArc',
-  domain: 'https://trywinterarc.vercel.app',
-  tagline: 'Lock in while they coast.',
-  hero: 'Disappear for 90 days. Come back unrecognizable.',
-  author: { name: 'Ashutosh Jha', url: 'https://ashutosh887.in', github: 'https://github.com/ashutosh887/winterarc', handle: 'ashutosh887_' },
-  support: { github: 'https://github.com/ashutosh887/winterarc' },
+  name: SITE.name,
+  formerName: SITE.formerName,
+  domain: SITE.url,
+  tagline: SITE.tagline,
+  author: { ...SITE.author, github: SITE.repo },
+  support: { github: SITE.repo },
 }
 
 /** Newest first. The first entry must match `version` in package.json. */
@@ -99,7 +100,7 @@ export const templates: Template[] = [
   { id: 'mind', name: 'Mind arc', icon: 'wind', habitIds: ['meditation', 'journaling', 'reading', 'sleep', 'phone-pm'], desc: 'Calm mornings. Reading. Journaling. Phone curfew.' },
   { id: 'grind', name: 'Grind arc', icon: 'target', habitIds: ['work', 'sleep', 'gym', 'reading', 'phone-am'], desc: 'Deep work 90 min. Train. Read. No phone in the morning.' },
   { id: 'no-sugar', name: 'No sugar arc', icon: 'salad', habitIds: ['nutrition', 'protein', 'water', 'sleep', 'gym'], desc: 'No sugar or junk. Hit protein. Drink water. Sleep.' },
-  { id: 'minimal', name: 'Minimal', icon: 'snowflake', habitIds: ['gym', 'sleep', 'work'], desc: 'Just three. Good place to start. Add more later.' },
+  { id: 'minimal', name: 'Minimal', icon: 'target', habitIds: ['gym', 'sleep', 'work'], desc: 'Just three. Good place to start. Add more later.' },
 ]
 
 export const challenges: Challenge[] = [

@@ -12,6 +12,12 @@ export interface Habit {
   icon: string
   tier: Tier
   desc: string
+  /**
+   * The first day this habit is owed, set when it joins an arc that is already
+   * running. Days before it are judged without it, so adding a habit in June
+   * does not turn every perfect day since January into a partial one.
+   */
+  since?: ISODate
 }
 
 /** Only the habits done that day are present. An unchecked habit is absent, not `false`. */
@@ -25,6 +31,13 @@ export type Entries = Record<ISODate, DayEntry>
  */
 export type ArcMode = 'arc' | 'warmup'
 
+/**
+ * What somebody signed up for in setup. `year` runs to December 31, `partial`
+ * is any dates they chose, and `winter` is October to December, which setup
+ * only offers while the season is open. A year plan contains the winter arc.
+ */
+export type Plan = 'year' | 'partial' | 'winter'
+
 export interface Settings {
   start: ISODate
   end: ISODate
@@ -33,6 +46,8 @@ export interface Settings {
   activeDays: number[]
   /** Absent on arcs saved before warm-ups existed, which are all plain arcs. */
   mode?: ArcMode
+  /** Absent on arcs saved before plans existed. Read it through `planOf`. */
+  plan?: Plan
   /** Absent on arcs saved before reminders existed, which means both slots off. */
   reminders?: Reminders
   /**
@@ -40,7 +55,7 @@ export interface Settings {
    * the roll-over can hand back the dates the person actually chose. Cleared as
    * soon as it is resumed.
    */
-  next?: ArcRange
+  next?: NextArc
 }
 
 /** The two moments a day somebody wants nudging: setting up, and closing out. */
@@ -162,7 +177,12 @@ export interface Stats {
   scheduled: number
   totalChecked: number
   totalPossible: number
+  /** Checks done out of every check the whole run could hold. Achievements read this. */
   pct: number
+  /** Scheduled days up to today, and the checks they could hold. */
+  soFar: number
+  /** Checks done out of the checks owed up to today: how the run is going, not how far along it is. */
+  rate: number
   perfectPct: number
   streak: number
   bestStreak: number
@@ -208,6 +228,30 @@ export interface MonthGroup {
 export interface ArcRange {
   start: ISODate
   end: ISODate
+}
+
+export interface NextArc extends ArcRange {
+  plan?: Plan
+}
+
+/** One finished run, kept as a few numbers so the history costs almost nothing to store. */
+export interface ArcRecord {
+  start: ISODate
+  end: ISODate
+  plan: Plan
+  warmup?: boolean
+  habits: number
+  perfect: number
+  scheduled: number
+  pct: number
+  best: number
+}
+
+/** A day's tally: how many habits were owed and how many were done. `rest` days owe nothing. */
+export interface DayMark {
+  done: number
+  due: number
+  rest: boolean
 }
 
 /** Not in lib.dom: Chrome-only, and only fires when the PWA is installable. */

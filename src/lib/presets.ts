@@ -3,7 +3,7 @@ import type { Habit, Tier } from './types'
 export const TIER_LABELS: Record<Tier, string> = {
   'non-neg': 'Non negotiables',
   extra: 'Good extras',
-  aesthetic: 'Winter arc aesthetic',
+  aesthetic: 'Winter arc classics',
   custom: 'Custom',
 }
 

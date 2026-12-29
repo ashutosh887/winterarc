@@ -28,7 +28,7 @@ export function WorkoutNext({ arc }: { arc: Arc }) {
   return (
     <button
       onClick={() => goTo('workout')}
-      className="mt-4 w-full rounded-2xl border border-zinc-800 bg-zinc-900 p-4 flex items-center gap-3 text-left hover:border-zinc-700 transition"
+      className="w-full rounded-2xl border border-zinc-800 bg-zinc-900 p-4 flex items-center gap-3 text-left hover:border-zinc-700 transition"
     >
       <span className={`w-10 h-10 shrink-0 rounded-full grid place-items-center border ${doneToday ? 'bg-white border-white text-zinc-900' : 'bg-zinc-800 border-zinc-700 text-zinc-300'}`}>
         {doneToday ? <Check size={16} /> : <Dumbbell size={16} />}
