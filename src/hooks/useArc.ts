@@ -636,8 +636,10 @@ export function useArc() {
     if (view !== 'tracker' || !hasData || setup || confirmReset || shareOpen) return
     const onKey = (e: KeyboardEvent) => {
       if (e.metaKey || e.ctrlKey || e.altKey) return
+      // Ticking a habit with the mouse leaves its checkbox focused, and that is not typing.
       const el = document.activeElement as HTMLElement | null
-      if (el?.tagName === 'INPUT' || el?.tagName === 'TEXTAREA' || el?.isContentEditable) return
+      const box = el instanceof HTMLInputElement && (el.type === 'checkbox' || el.type === 'radio')
+      if ((el?.tagName === 'INPUT' && !box) || el?.tagName === 'TEXTAREA' || el?.isContentEditable) return
       if (e.key === 'ArrowLeft') { e.preventDefault(); stepDay(-1); return }
       if (e.key === 'ArrowRight') { e.preventDefault(); stepDay(1); return }
       if (e.key === 't' || e.key === 'T') { setSelectedDate(today < end ? today : end); return }

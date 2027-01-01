@@ -36,6 +36,8 @@ export const releases: Release[] = [
         'The 3D hero and the animation library are gone. That is about 280 KB less to download.',
         'The accent is gold, and ice blue while the winter arc is running.',
         'A tab left open now picks up a new version when you come back to it.',
+        'The number and arrow keys keep working after you tick a habit with the mouse.',
+        'Cypress tests run the whole app in Chrome on every push.',
         'Storage is per address, so what you logged at the old address does not move over. Start a new plan.',
       ] },
     ],
