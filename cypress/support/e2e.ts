@@ -8,6 +8,8 @@ export const STORE = {
   settings: 'wa_settings_v2',
   habits: 'wa_habits_v2',
   log: 'wa_log',
+  history: 'wa_history',
+  fired: 'wa_reminders_fired',
   workout: 'wa_workout',
   workoutPlanId: 'wa_workout_plan_id',
 } as const
@@ -21,16 +23,19 @@ export interface SeedPlan {
   /** Weekday numbers, 0 is Sunday. Every day when left out. */
   activeDays?: number[]
   habits?: string[]
+  /** Reminder times as 'HH:MM'. Both off when left out. */
+  reminders?: { morning: string | null; evening: string | null }
 }
 
 declare global {
   namespace Cypress {
     interface Chainable {
       /**
-       * Sets the day the app believes it is, as 'YYYY-MM-DD'. Call it before
-       * `cy.visit`. Call it again and reload to move to another day.
+       * Sets the day the app believes it is, as 'YYYY-MM-DD', and the time as
+       * 'HH:MM', nine in the morning when left out. Call it before `cy.visit`.
+       * Call it again and reload to move to another day.
        */
-      setToday(date: string): Chainable<void>
+      setToday(date: string, time?: string): Chainable<void>
       /** Opens a page as somebody who already saved this plan. */
       visitWithPlan(path: string, plan: SeedPlan): Chainable<void>
       /** The square for one day in the grid. */
@@ -55,10 +60,11 @@ Cypress.on('window:before:load', win => {
   sw.register = () => new Promise<ServiceWorkerRegistration>(() => {})
 })
 
-/** Nine in the morning, local time, so no timezone can push the date to a neighbour. */
-function morningOf(date: string): number {
+/** Built in local time, and never near midnight, so no timezone can push the date to a neighbour. */
+function timeOn(date: string, time: string): number {
   const [y, m, d] = date.split('-').map(Number)
-  return new Date(y, m - 1, d, 9).getTime()
+  const [hours, minutes] = time.split(':').map(Number)
+  return new Date(y, m - 1, d, hours, minutes).getTime()
 }
 
 /**
@@ -70,8 +76,8 @@ function morningOf(date: string): number {
  * followed by a reload lands back on the first day. Restoring the old clock
  * lets `cy.clock` make a new one that starts on the new day.
  */
-Cypress.Commands.add('setToday', date => {
-  const at = morningOf(date)
+Cypress.Commands.add('setToday', (date, time = '09:00') => {
+  const at = timeOn(date, time)
   cy.clock(at, ['Date']).then(clock => { clock.restore() })
   cy.clock(at, ['Date'])
 })
@@ -84,7 +90,7 @@ Cypress.Commands.add('visitWithPlan', (path, plan) => {
     plan: plan.plan ?? 'partial',
     mode: 'arc',
     activeDays: plan.activeDays ?? [0, 1, 2, 3, 4, 5, 6],
-    reminders: { morning: null, evening: null },
+    reminders: plan.reminders ?? { morning: null, evening: null },
   }
   const habits = (plan.habits ?? HABITS).map((name, i) => ({ id: `habit-${i + 1}`, name, icon: 'flag', tier: 'custom', desc: '' }))
   cy.visit(path, {

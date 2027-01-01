@@ -42,10 +42,13 @@ npm run test:e2e   # builds, then runs the Cypress tests in Chrome, must pass
 The Cypress specs live in `cypress/e2e/`, one file per part of the app. They run against the
 production build on port 4399, and GitHub runs them on every push.
 
-A change to what somebody can do in the app needs a test. Three rules keep the tests steady.
+A change to what somebody can do in the app needs a test. Four rules keep the tests steady.
 
 - Set the date with `cy.setToday('2026-03-11')` before `cy.visit`. The app reads the real date,
-  so a test without it passes today and fails in October when the winter arc opens.
+  so a test without it passes today and fails in October when the winter arc opens. To move to
+  another day, call it again and reload.
+- Do not write a time as `7:30 AM`. The app prints times in the browser's locale, so read the
+  expected text from `Intl.DateTimeFormat` the way `reminders.cy.ts` does.
 - Start from a saved plan with `cy.visitWithPlan` unless the test is about setup itself.
 - Find things the way a person does, by role, label or visible text. Grid days carry a
   `data-tone` attribute, which is `perfect`, `partial`, `missed`, `open`, `rest` or `future`.

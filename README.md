@@ -7,6 +7,8 @@ browser. No account, no backend, works offline. Free.
 
 **[Open the app](https://winnerarc.vercel.app)** · [Changelog](https://winnerarc.vercel.app/changelog)
 
+[![Tests](https://github.com/ashutosh887/winnerarc/actions/workflows/e2e.yml/badge.svg)](https://github.com/ashutosh887/winnerarc/actions/workflows/e2e.yml)
+
 ![Today on a desktop](.github/screenshots/tracker.png)
 
 ## Plans
@@ -87,12 +89,19 @@ npm run test:e2e:open   # the same, in the Cypress window
 | --- | --- |
 | `first-visit.cy.ts` | Setup for a full year and for 30, 60 and 90 days, and the first habits |
 | `check-in.cy.ts` | A tick survives a reload, a missed day turns red, rest days keep a streak |
+| `edit-plan.cy.ts` | A habit added mid-plan counts from that day, and a longer run keeps every day |
+| `plan-end.cy.ts` | A finished plan rolls into the next, and a warm-up hands over to its plan |
+| `winter-arc.cy.ts` | Locked out of season, a warm-up from August 17, and the tally inside a year plan |
+| `stats.cy.ts` | Hit rate, streaks, challenges, the weekly list and the map of the run |
+| `reminders.cy.ts` | Turning reminders on, a due reminder fires once, quiet on rest and perfect days |
+| `share.cy.ts` | The PNG share card, the X and WhatsApp links, and the CSV export |
 | `backup.cy.ts` | Export a backup, reset, import it, and the grid is back |
 | `workout.cy.ts` | A session checklist ticks, stays ticked and finishes |
 | `pages.cy.ts` | Every public page loads with its heading and title and no console errors |
 | `phone.cy.ts` | Setup and the tab bar at phone size |
 
-The tests set the date themselves, so they give the same result on any day of the year.
+The tests set the date themselves, so they give the same result on any day of the year. That is
+also how they reach October for the winter arc and the day after a plan ends.
 
 ## Code
 
