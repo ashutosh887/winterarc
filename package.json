@@ -19,7 +19,9 @@
     "local-first",
     "workout-tracker",
     "react",
-    "vite"
+    "vite",
+    "cypress",
+    "e2e-testing"
   ],
   "type": "module",
   "scripts": {

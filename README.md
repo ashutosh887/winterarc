@@ -77,8 +77,8 @@ Before you push, run `npm run lint`, `npm run typecheck` and `npm run test:e2e`.
 
 ## Tests
 
-Cypress runs the app in Chrome and uses it the way a person would. The tests run against the
-production build, and GitHub runs them on every push.
+Cypress runs the app in Chrome and uses it the way a person would. There are 129 tests in 15
+specs. They run against the production build, and GitHub runs them on every push.
 
 ```bash
 npm run test:e2e        # build, serve the build, run every spec
@@ -87,8 +87,9 @@ npm run test:e2e:open   # the same, in the Cypress window
 
 | Spec | Checks |
 | --- | --- |
-| `first-visit.cy.ts` | Setup for a full year and for 30, 60 and 90 days, and the first habits |
+| `first-visit.cy.ts` | Setup for a full year, for 30, 60 and 90 days and for your own dates, and the first habits |
 | `check-in.cy.ts` | A tick survives a reload, a missed day turns red, rest days keep a streak |
+| `keyboard.cy.ts` | Number and arrow keys, undo for a cleared day, the week strip and the grid months |
 | `edit-plan.cy.ts` | A habit added mid-plan counts from that day, and a longer run keeps every day |
 | `plan-end.cy.ts` | A finished plan rolls into the next, and a warm-up hands over to its plan |
 | `winter-arc.cy.ts` | Locked out of season, a warm-up from August 17, and the tally inside a year plan |
@@ -96,8 +97,10 @@ npm run test:e2e:open   # the same, in the Cypress window
 | `reminders.cy.ts` | Turning reminders on, a due reminder fires once, quiet on rest and perfect days |
 | `share.cy.ts` | The PNG share card, the X and WhatsApp links, and the CSV export |
 | `backup.cy.ts` | Export a backup, reset, import it, and the grid is back |
+| `storage.cy.ts` | Data from 1.x converts, damaged data does not crash, a second tab stays in step |
 | `workout.cy.ts` | A session checklist ticks, stays ticked and finishes |
-| `pages.cy.ts` | Every public page loads with its heading and title and no console errors |
+| `workout-plan.cy.ts` | Switching and editing a workout plan, the next cycle, bodyweight targets |
+| `pages.cy.ts` | Every page loads with no console errors, the FAQ, the footer and the install handoff |
 | `phone.cy.ts` | Setup and the tab bar at phone size |
 
 The tests set the date themselves, so they give the same result on any day of the year. That is
@@ -105,7 +108,7 @@ also how they reach October for the winter arc and the day after a plan ends.
 
 ## Code
 
-React, TypeScript, Vite and Tailwind. No router library, no state library, no animation library.
+React, TypeScript, Vite and Tailwind, tested with Cypress. No router library, no state library, no animation library.
 
 | Path | Holds |
 | --- | --- |

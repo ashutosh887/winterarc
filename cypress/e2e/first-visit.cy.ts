@@ -87,6 +87,57 @@ describe('First visit', () => {
     })
   })
 
+  it('takes dates of your own and counts down to a plan that starts later', () => {
+    openSetup()
+    cy.get('#arc-start').type('2026-04-01')
+    cy.get('#arc-end').type('2026-04-14')
+    planCard('Partial').should('have.attr', 'aria-checked', 'true')
+    setup().contains('Your dates').parent().should('contain', '14 days')
+    setup().contains('Starts in 21 days, and you can warm up until then.')
+    setup().contains('button', 'Continue').click()
+    setup().contains('button', 'Save · 3').click()
+
+    cy.contains('#checkin-title', 'Your arc')
+    cy.contains('Starts April 1')
+    cy.stored<SavedSettings>(STORE.settings).should('include', { start: '2026-04-01', end: '2026-04-14', plan: 'partial' })
+  })
+
+  it('sets up the whole of next year', () => {
+    openSetup()
+    setup().contains('button', '2027').click()
+    cy.get('#arc-start').should('have.value', '2027-01-01')
+    cy.get('#arc-end').should('have.value', '2027-12-31')
+    setup().contains('365 days')
+    setup().contains('Starts in 296 days')
+    setup().contains('button', 'Continue').click()
+    setup().contains('button', 'Save · 3').click()
+    cy.contains('#checkin-title', '2027')
+    cy.contains('Starts January 1, 2027')
+  })
+
+  it('refuses a run longer than two years', () => {
+    openSetup()
+    cy.get('#arc-end').type('2029-01-01')
+    setup().contains('button', 'Continue').click()
+    setup().contains('button', 'Save · 3').click()
+    setup().contains('[role="alert"]', 'Keep it under two years. Pick a closer end date.')
+    cy.stored(STORE.settings).should('be.null')
+  })
+
+  it('goes back from the habits to the dates without losing either', () => {
+    openSetup()
+    planCard('Partial').click()
+    setup().contains('button', '60 days').click()
+    setup().contains('button', 'Continue').click()
+    setup().contains('button', 'Body arc').click()
+    setup().contains('Selected 5')
+    setup().contains('button', 'Back').click()
+    cy.get('#arc-end').should('have.value', '2026-05-09')
+    setup().contains('button', 'Continue').click()
+    setup().contains('button', 'Body arc').should('have.attr', 'aria-pressed', 'true')
+    setup().contains('Selected 5')
+  })
+
   it('saves the habits somebody picks, with one of their own', () => {
     openSetup()
     planCard('Partial').click()
