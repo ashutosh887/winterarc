@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "CYPRESS_INSTALL_BINARY=0 npm install",
   "redirects": [
     {
       "source": "/((?!sw\\.js$|sw-notify\\.js$|workbox-).*)",

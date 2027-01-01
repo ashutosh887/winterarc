@@ -1,0 +1,42 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  cypress:
+    name: Cypress
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+
+      # Installs with npm ci, keeps the Cypress binary cached, builds the app,
+      # serves the build and runs every spec against it in Chrome.
+      - uses: cypress-io/github-action@v7
+        with:
+          browser: chrome
+          build: npm run build
+          start: npm run preview:e2e
+          wait-on: http://localhost:4399
+          wait-on-timeout: 60
+
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots
+          if-no-files-found: ignore
