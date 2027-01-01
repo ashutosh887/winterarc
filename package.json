@@ -28,7 +28,12 @@
     "lint": "oxlint",
     "preview": "vite preview",
     "prepare": "husky",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p cypress",
+    "preview:e2e": "vite preview --port 4399 --strictPort",
+    "cy:open": "cypress open --e2e --browser chrome",
+    "cy:run": "cypress run --browser chrome",
+    "test:e2e": "npm run build && start-server-and-test preview:e2e http://localhost:4399 cy:run",
+    "test:e2e:open": "npm run build && start-server-and-test preview:e2e http://localhost:4399 cy:open"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.3.0",
@@ -48,10 +53,12 @@
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.1.0",
+    "cypress": "^16.7.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.4.1",
     "oxlint": "^1.79.0",
     "shadcn": "^4.19.0",
+    "start-server-and-test": "^3.0.14",
     "tailwindcss": "^4.3.3",
     "typescript": "^5.9.3",
     "vite": "^8.2.2",

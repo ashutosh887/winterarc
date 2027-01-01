@@ -43,6 +43,7 @@ function WeekStrip({ arc }: { arc: Arc }) {
               disabled={locked}
               aria-pressed={on}
               aria-label={`${d}${d === today ? ', today' : ''}`}
+              data-tone={outside ? undefined : tone}
               className={`min-w-0 flex flex-col items-center gap-1 rounded-xl py-1.5 transition ${on ? 'bg-zinc-800' : 'hover:bg-zinc-800/60'} ${locked ? 'opacity-35 cursor-not-allowed hover:bg-transparent' : ''}`}
             >
               <span className={`text-[10px] font-mono ${d === today ? 'text-win' : 'text-zinc-500'}`}>{WEEK_LETTERS[i]}</span>
@@ -299,6 +300,7 @@ function Grid({ arc }: { arc: Arc }) {
                         onClick={() => setSelectedDate(d)}
                         disabled={future}
                         aria-label={future ? `${d}, not yet` : dm.rest ? `${d}, rest day` : `${d}, ${dm.done} of ${dm.due} done`}
+                        data-tone={dayTone(dm, d, today)}
                         className={`relative min-h-11 sm:min-h-0 sm:aspect-square rounded-md border flex flex-col items-center justify-center transition ${future ? 'cursor-not-allowed opacity-60' : 'active:scale-95 hover:scale-[1.04]'} ${TONE_CELL[dayTone(dm, d, today)]} ${d === selectedDate ? 'ring-2 ring-offset-2 ring-offset-zinc-950 ring-win' : ''}`}
                       >
                         <span className="text-[11px] font-mono tabular-nums">{d.slice(8, 10)}</span>

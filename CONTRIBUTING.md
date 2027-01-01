@@ -34,7 +34,24 @@ never delete the old key before the new one is written.
 npm run lint       # oxlint, must report 0 errors and 0 warnings
 npm run typecheck  # tsc --noEmit, strict, must report 0 errors
 npm run build      # must pass
+npm run test:e2e   # builds, then runs the Cypress tests in Chrome, must pass
 ```
+
+## Tests
+
+The Cypress specs live in `cypress/e2e/`, one file per part of the app. They run against the
+production build on port 4399, and GitHub runs them on every push.
+
+A change to what somebody can do in the app needs a test. Three rules keep the tests steady.
+
+- Set the date with `cy.setToday('2026-03-11')` before `cy.visit`. The app reads the real date,
+  so a test without it passes today and fails in October when the winter arc opens.
+- Start from a saved plan with `cy.visitWithPlan` unless the test is about setup itself.
+- Find things the way a person does, by role, label or visible text. Grid days carry a
+  `data-tone` attribute, which is `perfect`, `partial`, `missed`, `open`, `rest` or `future`.
+
+The service worker is switched off in tests. It caches the whole app, so a test could run against
+the build before the one you just made.
 
 ## Environment
 
@@ -94,7 +111,7 @@ the people reading it.
 
 Fill in the template: What, Why, How.
 Add a screenshot for any UI change.
-Tick the checklist: lint passes, build passes, conventional commit title, no console errors, responsive checked.
+Tick the checklist: lint passes, build passes, tests pass, conventional commit title, no console errors, responsive checked.
 
 ## Issues
 

@@ -69,9 +69,30 @@ npm install
 npm run dev
 ```
 
-Before you push, run `npm run lint`, `npm run typecheck` and `npm run build`.
+Before you push, run `npm run lint`, `npm run typecheck` and `npm run test:e2e`.
 
 `.env.example` lists one optional variable, `VITE_CLARITY_ID`. Leave it blank to load no analytics.
+
+## Tests
+
+Cypress runs the app in Chrome and uses it the way a person would. The tests run against the
+production build, and GitHub runs them on every push.
+
+```bash
+npm run test:e2e        # build, serve the build, run every spec
+npm run test:e2e:open   # the same, in the Cypress window
+```
+
+| Spec | Checks |
+| --- | --- |
+| `first-visit.cy.ts` | Setup for a full year and for 30, 60 and 90 days, and the first habits |
+| `check-in.cy.ts` | A tick survives a reload, a missed day turns red, rest days keep a streak |
+| `backup.cy.ts` | Export a backup, reset, import it, and the grid is back |
+| `workout.cy.ts` | A session checklist ticks, stays ticked and finishes |
+| `pages.cy.ts` | Every public page loads with its heading and title and no console errors |
+| `phone.cy.ts` | Setup and the tab bar at phone size |
+
+The tests set the date themselves, so they give the same result on any day of the year.
 
 ## Code
 
@@ -89,6 +110,8 @@ React, TypeScript, Vite and Tailwind. No router library, no state library, no an
 | `src/config.ts` | Templates, resources, quotes, challenges, releases |
 | `src/views/` | One component per page |
 | `src/components/app/` | Header, footer, tab bar, dialogs, layout tokens |
+| `cypress/e2e/` | The end-to-end tests, one file per part of the app |
+| `cypress/support/e2e.ts` | Test commands that set the date and start with a saved plan |
 
 `vite.config.ts` builds the HTML head, `sitemap.xml`, `robots.txt`, `llms.txt` and the manifest
 from `src/lib/site.ts`, so the name and address live in one file.

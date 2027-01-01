@@ -25,3 +25,8 @@ dist-ssr
 .vercel
 .env*
 !.env.example
+
+# Cypress
+cypress/downloads
+cypress/screenshots
+cypress/videos
