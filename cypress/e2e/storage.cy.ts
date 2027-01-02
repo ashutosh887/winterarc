@@ -133,6 +133,9 @@ describe('Saved data', () => {
   it('says so after an update and links to what changed', () => {
     cy.readFile('package.json').then((pkg: { version: string }) => {
       cy.visitWithPlan('/tracker', PLAN)
+      // The app reads this flag once as it starts and then removes it. Set before the
+      // first render, it would be used up by this page and gone by the reload.
+      cy.contains('Your arc · day 3 of 30')
       cy.window().then(win => { win.sessionStorage.setItem('wa_updated', '1') })
       cy.reload()
       cy.contains('[role="status"]', `Updated to v${pkg.version}. Your data is untouched.`).contains('button', 'See what changed').click()
