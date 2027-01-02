@@ -2,6 +2,17 @@ import { STORE } from '../support/e2e'
 
 const PLAN = { start: '2026-03-09', end: '2026-04-07' }
 
+const IPHONE_SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
+const MAC_SAFARI = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15'
+const SAFARI_NOTE = 'Safari can clear what a site saved after seven days without a visit.'
+
+/** Makes the next page load read as another browser. Call it before `cy.visit`. */
+function browseAs(userAgent: string) {
+  cy.on('window:before:load', win => {
+    Object.defineProperty(win.navigator, 'userAgent', { value: userAgent, configurable: true })
+  })
+}
+
 const checkIn = () => cy.get('section[aria-labelledby="checkin-title"]')
 const dataCard = () => cy.get('section[aria-labelledby="data-title"]')
 
@@ -91,6 +102,32 @@ describe('Saved data', () => {
     cy.habitRow('Read 10 pages').find('input').should('be.checked')
     checkIn().contains('1 of 3 done')
     cy.gridDay('2026-03-11').should('have.attr', 'aria-label', '2026-03-11, 1 of 3 done')
+  })
+
+  it('says nothing about the browser clearing data in Chrome', () => {
+    cy.visitWithPlan('/tracker', PLAN)
+    dataCard().contains('0 days logged')
+    dataCard().find('[role="note"]').should('not.exist')
+  })
+
+  ;[['an iPhone', IPHONE_SAFARI], ['a Mac', MAC_SAFARI]].forEach(([device, userAgent]) => {
+    it(`tells Safari on ${device} that it can clear saved data, and points to the install page`, () => {
+      browseAs(userAgent)
+      cy.visitWithPlan('/tracker', PLAN)
+      dataCard().contains('[role="note"]', SAFARI_NOTE).contains('button', 'Install the app').click()
+      cy.location('pathname').should('eq', '/install')
+      cy.contains('li', `${SAFARI_NOTE} The app on your home screen keeps its data.`)
+    })
+  })
+
+  it('drops that note once the app is opened from the home screen', () => {
+    browseAs(IPHONE_SAFARI)
+    cy.on('window:before:load', win => {
+      Object.defineProperty(win.navigator, 'standalone', { value: true, configurable: true })
+    })
+    cy.visitWithPlan('/tracker', PLAN)
+    dataCard().contains('0 days logged')
+    dataCard().find('[role="note"]').should('not.exist')
   })
 
   it('says so after an update and links to what changed', () => {

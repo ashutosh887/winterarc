@@ -3,6 +3,7 @@ import { Database, Download, Upload } from 'lucide-react'
 import type { Arc } from '@/hooks/useArc'
 import { Disclosure } from '@/components/app/Disclosure'
 import { IconChip, buttonClass } from '@/components/app/Surface'
+import { isSafari } from '@/lib/browser'
 import { dataBytes, formatBytes } from '@/lib/storage'
 
 /** What the browser says the whole site is using: the offline copy of the app plus the data. */
@@ -21,7 +22,7 @@ function useSiteUsage(): number | null {
  * clears everything. The sizes are read from the browser, not estimated.
  */
 export function DataCard({ arc }: { arc: Arc }) {
-  const { buildPrompt, entries, exportCSV, exportJSON, hasData, importBackup, setConfirmReset } = arc
+  const { buildPrompt, entries, exportCSV, exportJSON, goTo, hasData, importBackup, installed, setConfirmReset } = arc
   const [promptOpen, setPromptOpen] = useState(false)
   const [copied, setCopied] = useState(false)
   const [importError, setImportError] = useState<string | null>(null)
@@ -73,6 +74,13 @@ export function DataCard({ arc }: { arc: Arc }) {
           <dd className="text-[11px] text-zinc-500">Five habits, checked every day</dd>
         </div>
       </dl>
+
+      {!installed && isSafari() && (
+        <div role="note" className="mt-3 rounded-xl border border-zinc-700 bg-zinc-950 p-3 flex flex-wrap items-center gap-3">
+          <p className="min-w-0 flex-1 basis-[220px] text-[13px] leading-5 text-zinc-300">Safari can clear what a site saved after seven days without a visit. The installed app keeps it.</p>
+          <button onClick={() => goTo('install')} className={buttonClass('secondary', 'sm')}>Install the app</button>
+        </div>
+      )}
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
         {hasData && <button onClick={exportJSON} className={buttonClass('secondary', 'sm')}><Download size={14} /> Backup (JSON)</button>}

@@ -27,6 +27,7 @@ export const releases: Release[] = [
         'Import a backup, so you can move to another phone or browser.',
         'A data card that shows how many bytes the app is storing.',
         'On an iPhone, the install page has a button that opens it in Safari.',
+        'Safari can clear saved data after seven days away. The data card now says so.',
       ] },
       { title: 'Changed', items: [
         'New name and a new address, winnerarc.vercel.app. The old one redirects.',

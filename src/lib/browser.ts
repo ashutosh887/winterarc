@@ -59,6 +59,16 @@ export function detectBrowser(ua = navigator.userAgent, touchPoints = navigator.
 }
 
 /**
+ * Safari deletes what a site saved after seven days of use with no visit to
+ * that site. An installed app is exempt. This is true for Safari on a Mac too.
+ */
+export function isSafari(ua = navigator.userAgent, touchPoints = navigator.maxTouchPoints): boolean {
+  const browser = detectBrowser(ua, touchPoints)
+  if (browser.platform === 'ios') return browser.safari
+  return browser.platform === 'desktop' && /Safari\//.test(ua) && !/Chrom(e|ium)\/|Edg\/|OPR\//.test(ua)
+}
+
+/**
  * A link that opens a page in Safari from another browser or from inside an app.
  * Apple does not document it. It works on iOS 17 and later and does nothing on
  * iOS 16, so always offer copying the link next to it.

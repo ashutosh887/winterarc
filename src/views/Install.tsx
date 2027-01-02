@@ -150,6 +150,7 @@ export function Install({ arc }: { arc: Arc }) {
               <CardTitle>What you should know on iOS</CardTitle>
               <ul className="mt-3 grid sm:grid-cols-2 gap-x-8 gap-y-3 text-[14px] leading-6 text-zinc-400 list-disc pl-5 marker:text-zinc-600">
                 <li>Safari is the browser that adds a web app to the home screen. A browser inside another app cannot.</li>
+                <li>Safari can clear what a site saved after seven days without a visit. The app on your home screen keeps its data.</li>
                 <li>The installed app keeps its own storage, apart from Safari. Set up your plan there, or export a backup in the browser and import it in the app.</li>
                 <li>Storage is capped lower than a native app. A whole year is about one kilobyte, so you will not hit it.</li>
                 <li>Reminders need iOS 16.4 or later, and on an iPhone they only work once {site.name} is on your home screen. Set them on the Today page.</li>
