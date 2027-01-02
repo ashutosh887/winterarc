@@ -1,6 +1,7 @@
 /**
- * Loaded before every spec. It does three things: stops the service worker,
- * pins the calendar, and gives the specs a quick way to start with a saved plan.
+ * Loaded before every spec. It does four things: stops the service worker,
+ * pins the calendar, gives the specs a quick way to start with a saved plan,
+ * and lets them see which anonymous events the app sends.
  */
 
 /** The keys the app saves a plan under. They match `KEYS` in src/lib/storage.ts. */
@@ -10,6 +11,7 @@ export const STORE = {
   log: 'wa_log',
   history: 'wa_history',
   fired: 'wa_reminders_fired',
+  visits: 'wa_visits',
   workout: 'wa_workout',
   workoutPlanId: 'wa_workout_plan_id',
 } as const
@@ -59,6 +61,20 @@ Cypress.on('window:before:load', win => {
   if (!sw) return
   sw.register = () => new Promise<ServiceWorkerRegistration>(() => {})
 })
+
+/**
+ * The test build loads no analytics, so nothing is there to receive an event.
+ * This puts a stand-in where Clarity would be and keeps the name of every
+ * event the app sends. Call it before `cy.visit`.
+ */
+export function recordEvents(): string[] {
+  const sent: string[] = []
+  cy.on('window:before:load', win => {
+    const page = win as Window & { clarity?: (kind: string, name: string) => void }
+    page.clarity = (kind, name) => { if (kind === 'event') sent.push(name) }
+  })
+  return sent
+}
 
 /** Built in local time, and never near midnight, so no timezone can push the date to a neighbour. */
 function timeOn(date: string, time: string): number {

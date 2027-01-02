@@ -10,6 +10,7 @@ import {
   nowMinutes, pruneFired, reminderText,
 } from '@/lib/reminders'
 import { KEYS, clearArcStorage, readStore, writeStore } from '@/lib/storage'
+import { noteVisit, trackOnce } from '@/lib/visits'
 import { LOG_CODEC } from '@/lib/log'
 import { buildBackup, buildCSV, download, parseBackup, restoreBackup } from '@/lib/backup'
 import { applyMeta } from '@/lib/meta'
@@ -138,6 +139,9 @@ export function useArc() {
       clearTimeout(t)
     }
   }, [installed])
+
+  // An iPhone reports no install, so the first open from the home screen counts as one.
+  useEffect(() => { if (installed) trackOnce('app_installed') }, [installed])
 
   useEffect(() => {
     if (!justUpdated) return
@@ -298,6 +302,15 @@ export function useArc() {
     }
   }, [hasData, usesWorkout])
 
+  // A tab left open overnight has not come back, so a return only counts while somebody is looking.
+  useEffect(() => {
+    if (!hasData && !usesWorkout) return
+    const note = () => { if (document.visibilityState === 'visible') noteVisit(todayYMD()) }
+    note()
+    document.addEventListener('visibilitychange', note)
+    return () => document.removeEventListener('visibilitychange', note)
+  }, [hasData, usesWorkout, today])
+
   useEffect(() => {
     if (!hasData && (view === 'tracker' || view === 'dashboard')) return
     const path = PATHS[view] ?? '/'
@@ -381,6 +394,12 @@ export function useArc() {
   const reminders = useMemo(() => normalizeReminders(storedReminders), [storedReminders])
   const remindersSet = anyReminderOn(reminders)
   const remindersOn = remindersSupported && notifPermission === 'granted' && remindersSet
+
+  const remindersWereOn = useRef(remindersOn)
+  useEffect(() => {
+    if (remindersOn && !remindersWereOn.current) track('reminders_on')
+    remindersWereOn.current = remindersOn
+  }, [remindersOn])
 
   useEffect(() => {
     if (!remindersOn || !hasData) return

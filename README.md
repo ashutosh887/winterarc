@@ -77,7 +77,7 @@ Before you push, run `npm run lint`, `npm run typecheck` and `npm run test:e2e`.
 
 ## Tests
 
-Cypress runs the app in Chrome and uses it the way a person would. There are 129 tests in 15
+Cypress runs the app in Chrome and uses it the way a person would. There are 142 tests in 16
 specs. They run against the production build, and GitHub runs them on every push.
 
 ```bash
@@ -98,6 +98,7 @@ npm run test:e2e:open   # the same, in the Cypress window
 | `share.cy.ts` | The PNG share card, the X and WhatsApp links, and the CSV export |
 | `backup.cy.ts` | Export a backup, reset, import it, and the grid is back |
 | `storage.cy.ts` | Data from 1.x converts, damaged data does not crash, a second tab stays in step |
+| `counts.cy.ts` | A return visit and an install are counted once, and nothing is without analytics |
 | `workout.cy.ts` | A session checklist ticks, stays ticked and finishes |
 | `workout-plan.cy.ts` | Switching and editing a workout plan, the next cycle, bodyweight targets |
 | `pages.cy.ts` | Every page loads with no console errors, the FAQ, the footer and the install handoff |
@@ -134,7 +135,8 @@ Pages: `/`, `/tracker`, `/dashboard`, `/workout`, `/templates`, `/winter-arc`, `
 ## Privacy
 
 The app has no server. The hosted site loads Microsoft Clarity for page views and clicks, and Clarity
-cannot read what you log. Forks and local dev load no analytics.
+cannot read what you log. It also counts a few steps by name, such as a return visit on a later day,
+reminders turned on and an install. Forks and local dev load no analytics.
 
 ## Releases
 

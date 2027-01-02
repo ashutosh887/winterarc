@@ -39,6 +39,7 @@ export const releases: Release[] = [
         'A tab left open now picks up a new version when you come back to it.',
         'The number and arrow keys keep working after you tick a habit with the mouse.',
         'Cypress tests run the whole app in Chrome on every push.',
+        'The site counts return visits, reminders turned on and installs. No names and no habits.',
         'Storage is per address, so what you logged at the old address does not move over. Start a new plan.',
       ] },
     ],

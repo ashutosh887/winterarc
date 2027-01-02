@@ -8,6 +8,7 @@ export const KEYS = {
   history: 'wa_history',
   stars: 'wa_stars',
   fired: 'wa_reminders_fired',
+  visits: 'wa_visits',
   workoutPlan: 'wa_workout_plan',
   workoutPlanId: 'wa_workout_plan_id',
   workout: 'wa_workout',

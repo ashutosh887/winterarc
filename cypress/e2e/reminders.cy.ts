@@ -1,4 +1,4 @@
-import { STORE } from '../support/e2e'
+import { STORE, recordEvents } from '../support/e2e'
 
 interface SavedSettings { reminders: { morning: string | null; evening: string | null } }
 interface Shown { title: string; body: string; tag: string }
@@ -69,6 +69,21 @@ describe('Reminders', () => {
 
     cy.reload()
     remindersToggle().should('contain', `Morning ${clock('07:30')} · Evening ${clock('21:00')}`)
+  })
+
+  it('counts reminders being turned on, and not every visit with them on', () => {
+    const events = recordEvents()
+    fakeNotifications('default')
+    cy.setToday('2026-03-11')
+    cy.visitWithPlan('/tracker', PLAN)
+    remindersToggle().should('contain', 'Off').click()
+    reminders().contains('button', 'Turn on reminders').click()
+    remindersToggle().should('contain', 'Morning')
+    cy.wrap(events).should('deep.equal', ['reminders_on'])
+
+    cy.reload()
+    remindersToggle().should('contain', 'Morning')
+    cy.wrap(events).should('deep.equal', ['reminders_on'])
   })
 
   it('asks for permission when setup is saved with the reminders left on', () => {
